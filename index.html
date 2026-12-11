@@ -210,9 +210,9 @@
       <section class="set">
         <h4>الذكاء الاصطناعي (اختياري)</h4>
         <p class="hint">
-          التوليد العادي شغال من غير أي مفتاح. لو عايز صياغة بالذكاء الاصطناعي، حط مفتاحك هنا:
-          المفتاح بيتخزن في المتصفح ده بس (localStorage) ومش بيتبعت لأي مكان غير مزوّد الخدمة اللي تختاره.
-          لما تستخدم الزر، نص الطلب وملفك التعريفي بيتبعتوا للمزوّد.
+          التوليد العادي شغال من غير أي مفتاح، وفيه كمان زر «انسخ برومبت جاهز» بينسخ الطلب وملفك وانت تلصقه في ChatGPT أو Gemini،
+          من غير أي اتصال من الصفحة. لو عايز توليد جوّه الصفحة، حط مفتاحك هنا: بشكل افتراضي المفتاح بيفضل في الجلسة بس ويتشال لما تقفل التاب،
+          وإنت اللي تختار تحفظه. وقت الضغط على زر الذكاء الاصطناعي بس، نص الطلب وملفك التعريفي بيتبعتوا للمزوّد اللي تختاره.
         </p>
         <div class="row2">
           <label>المزوّد
@@ -228,12 +228,14 @@
         <label id="aiKeyWrap">مفتاح API
           <input id="aiKey" type="password" placeholder="AIza…" autocomplete="off">
         </label>
+        <label class="switch"><input type="checkbox" id="aiPersist"> <span>احفظ المفتاح في المتصفح (اختياري، مش مستحسن على جهاز مشترك)</span></label>
         <label id="aiBaseWrap" hidden>Base URL
           <input id="aiBase" type="text" placeholder="https://api.openai.com/v1">
         </label>
         <div class="gen-actions">
           <button class="btn ghost" id="aiModels">جلب الموديلات المتاحة</button>
           <button class="btn ghost" id="aiTest">اختبار الاتصال</button>
+          <button class="btn ghost" id="aiClear">امسح المفتاح</button>
         </div>
         <p class="hint small" id="aiStatus"></p>
       </section>
@@ -275,6 +277,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
