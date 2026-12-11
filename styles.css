@@ -156,6 +156,7 @@ select:focus,input:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
   padding:16px 18px;display:flex;flex-direction:column;gap:10px;
   transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
   position:relative;
+  min-height:150px;
 }
 .card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--brand) 45%,var(--line));box-shadow:var(--shadow)}
 .card.matched{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
@@ -176,7 +177,7 @@ select:focus,input:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
 .desc.open{-webkit-line-clamp:unset;overflow:visible}
 .card-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);align-items:center}
 .card-meta .sep{opacity:.4}
-.card-foot{display:flex;gap:8px;margin-top:2px}
+.card-foot{display:flex;gap:8px;margin-top:auto;padding-top:6px}
 .card-foot .btn{padding:7px 12px;font-size:.8rem}
 .more{background:none;border:none;color:var(--brand-2);font-size:.76rem;cursor:pointer;padding:0;font-family:var(--font-body)}
 
