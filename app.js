@@ -61,11 +61,13 @@ function clearAiKey() {
 }
 
 S.ai.key = loadAiKey();
+/* مايتحفظش المفتاح جوه إعدادات المزوّد أبدًا */
+try { LS.set('kr_ai', { provider: S.ai.provider, model: S.ai.model, base: S.ai.base }); } catch (e) {}
 
 const save = {
   keywords: () => LS.set('kr_keywords', S.keywords),
   profile: () => LS.set('kr_profile', S.profile),
-  ai: () => LS.set('kr_ai', S.ai),
+  ai: () => LS.set('kr_ai', { provider: S.ai.provider, model: S.ai.model, base: S.ai.base }),
   ui: () => LS.set('kr_ui', S.ui),
   bookmarks: () => LS.set('kr_bookmarks', S.bookmarks),
   done: () => LS.set('kr_done', S.done),
