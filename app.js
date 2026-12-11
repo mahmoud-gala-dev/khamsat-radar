@@ -32,13 +32,35 @@ const DEFAULTS = {
 const S = {
   keywords: LS.get('kr_keywords', DEFAULTS.keywords),
   profile: LS.get('kr_profile', DEFAULTS.profile),
-  ai: LS.get('kr_ai', DEFAULTS.ai),
+  ai: Object.assign({}, DEFAULTS.ai, LS.get('kr_ai', {})),
   ui: LS.get('kr_ui', DEFAULTS.ui),
   bookmarks: LS.get('kr_bookmarks', []),
   done: LS.get('kr_done', {}),
   manual: LS.get('kr_manual', []),
   texts: LS.get('kr_texts', {})
 };
+const AI_KEY_LS = 'kr_ai_key';
+const AI_KEY_SS = 'kr_ai_key_session';
+
+function loadAiKey() {
+  try { return localStorage.getItem(AI_KEY_LS) || sessionStorage.getItem(AI_KEY_SS) || ''; }
+  catch (e) { return ''; }
+}
+
+function storeAiKey(key, persist) {
+  try {
+    if (persist) { localStorage.setItem(AI_KEY_LS, key); sessionStorage.removeItem(AI_KEY_SS); }
+    else { sessionStorage.setItem(AI_KEY_SS, key); localStorage.removeItem(AI_KEY_LS); }
+  } catch (e) {}
+}
+
+function clearAiKey() {
+  try { localStorage.removeItem(AI_KEY_LS); sessionStorage.removeItem(AI_KEY_SS); } catch (e) {}
+  S.ai.key = '';
+}
+
+S.ai.key = loadAiKey();
+
 const save = {
   keywords: () => LS.set('kr_keywords', S.keywords),
   profile: () => LS.set('kr_profile', S.profile),
@@ -617,6 +639,7 @@ function renderSettings() {
   $('#aiProvider').value = S.ai.provider || 'gemini';
   $('#aiModel').value = S.ai.model || '';
   $('#aiKey').value = S.ai.key || '';
+  $('#aiPersist').checked = !!LS.get('kr_ai_persist', false);
   $('#aiBase').value = S.ai.base || '';
   $('#aiBaseWrap').hidden = S.ai.provider !== 'openai';
   $('#fontRange').value = S.ui.font || 16;
@@ -687,6 +710,12 @@ function wire() {
     }
   };
 
+  $('#cPrompt').onclick = async () => {
+    if (!currentItem) return;
+    const ok = await copyText(aiPrompt(currentItem, composerOpts()));
+    toast(ok ? 'اتنسخ البرومبت. الصقه في ChatGPT أو Gemini وارجع النص هنا.' : 'النسخ فشل');
+  };
+
   $('#cCopy').onclick = async () => {
     const text = $('#cOut').value.trim();
     if (!text) { toast('مفيش عرض لتنسخه. اضغط توليد الأول.'); return; }
@@ -736,7 +765,25 @@ function wire() {
     $('#aiBaseWrap').hidden = S.ai.provider !== 'openai';
   });
   $('#aiModel').addEventListener('change', e => { S.ai.model = e.target.value; save.ai(); });
-  $('#aiKey').addEventListener('change', e => { S.ai.key = e.target.value; save.ai(); $('#aiStatus').textContent = aiReady() ? 'تم حفظ المفتاح في المتصفح.' : 'المفتاح فاضي.'; });
+  $('#aiKey').addEventListener('change', e => {
+    S.ai.key = e.target.value.trim();
+    storeAiKey(S.ai.key, $('#aiPersist').checked);
+    $('#aiStatus').textContent = !S.ai.key
+      ? 'المفتاح فاضي.'
+      : ($('#aiPersist').checked ? 'المفتاح محفوظ في المتصفح.' : 'المفتاح للجلسة بس، وهيتشال لما تقفل التاب.');
+  });
+  $('#aiPersist').addEventListener('change', e => {
+    LS.set('kr_ai_persist', e.target.checked);
+    storeAiKey(S.ai.key, e.target.checked);
+    $('#aiStatus').textContent = e.target.checked
+      ? 'المفتاح هيتحفظ في المتصفح.'
+      : 'المفتاح للجلسة بس، وهيتشال لما تقفل التاب.';
+  });
+  $('#aiClear').onclick = () => {
+    clearAiKey();
+    $('#aiKey').value = '';
+    $('#aiStatus').textContent = 'اتمسح المفتاح من المتصفح.';
+  };
   $('#aiBase').addEventListener('change', e => { S.ai.base = e.target.value; save.ai(); });
 
   $('#aiModels').onclick = async () => {
