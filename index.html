@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -55,13 +55,13 @@
   <section class="toolbar">
     <div class="search-wrap">
       <svg viewBox="0 0 24 24" class="i search-i"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="ابحث في العنوان والوصف والكلمات… مثال: ووردبريس، شعار، مونتاج" autocomplete="off">
+      <input id="search" type="search" placeholder="ابحث في عنوان الطلب وكلماته… مثال: ووردبريس، شعار، مونتاج" autocomplete="off">
       <kbd id="searchHint">/</kbd>
     </div>
     <select id="sort" title="الترتيب">
       <option value="new">الأحدث أولًا</option>
       <option value="old">الأقدم أولًا</option>
-      <option value="lowcomp">أقل منافسة (تعليقات أقل)</option>
+      <option value="lowcomp">أقل تفاعلًا (تعليقات أقل)</option>
       <option value="hot">الأكثر تفاعلًا</option>
     </select>
     <select id="cat" title="التصنيف"></select>
@@ -93,8 +93,9 @@
 
   <footer class="foot">
     <p>
-      البيانات من صفحة <a href="https://khamsat.com/community/requests" target="_blank" rel="noopener">طلبات الخدمات غير الموجودة</a> على خمسات.
-      الصفحة بتقرأ الصفحات العامة بس، ومفيش أي نشر أو تقديم تلقائي: انت اللي بتنسخ العرض وتلصقه بنفسك.
+      الصفحة بتعرض عنوان كل طلب ورابطه ووقت نشره وعدد تعليقاته، من صفحة
+      <a href="https://khamsat.com/community/requests" target="_blank" rel="noopener">طلبات الخدمات غير الموجودة</a> على خمسات.
+      نص الطلب مش منشور هنا: انت اللي بتنسخه من خمسات وتلصقه، والعرض بتنسخه وتلصقه بنفسك. مفيش أي نشر أو تقديم تلقائي.
     </p>
     <p class="muted">آخر مزامنة للتفاصيل: <span id="footSync">—</span></p>
   </footer>
@@ -114,10 +115,9 @@
   </div>
 
   <div class="drawer-body">
-    <details class="req-box">
-      <summary>نص الطلب الأصلي</summary>
-      <p id="cRequestText"></p>
-    </details>
+    <label class="out-label">نص الطلب (انسخه من صفحة خمسات والصقه هنا)
+      <textarea id="cReq" rows="5" placeholder="افتح الطلب على خمسات، انسخ نصه، والصقه هنا. النص بيتحفظ في متصفحك بس ومش بيتنشر في الصفحة."></textarea>
+    </label>
 
     <div class="row2">
       <label>النبرة
@@ -275,6 +275,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
