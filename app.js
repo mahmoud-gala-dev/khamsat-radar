@@ -37,7 +37,8 @@ const S = {
   bookmarks: LS.get('kr_bookmarks', []),
   done: LS.get('kr_done', {}),
   manual: LS.get('kr_manual', []),
-  texts: LS.get('kr_texts', {})
+  texts: LS.get('kr_texts', {}),
+  images: LS.get('kr_images', {})
 };
 const AI_KEY_LS = 'kr_ai_key';
 const AI_KEY_SS = 'kr_ai_key_session';
@@ -69,7 +70,8 @@ const save = {
   bookmarks: () => LS.set('kr_bookmarks', S.bookmarks),
   done: () => LS.set('kr_done', S.done),
   manual: () => LS.set('kr_manual', S.manual),
-  texts: () => LS.set('kr_texts', S.texts)
+  texts: () => LS.set('kr_texts', S.texts),
+  images: () => LS.set('kr_images', S.images)
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -203,7 +205,8 @@ function categoryOf(item) {
 /* ============================================================
    5. filters & render
    ============================================================ */
-const F = { q: '', sort: 'new', cat: '', onlyMatch: false, onlySaved: false, kw: null };
+const F = { q: '', sort: 'new', cat: '', onlyMatch: false, onlySaved: false, kw: null, page: 1 };
+const PAGE_SIZE = 12;
 
 function visibleItems() {
   let list = DATA.items.slice();
@@ -257,6 +260,7 @@ function renderKwBar() {
   }).join('') + `<button class="chip" id="chipAll">كل الطلبات</button>`;
   bar.querySelectorAll('[data-kw]').forEach(b => b.onclick = () => {
     F.kw = (F.kw && norm(F.kw) === norm(b.dataset.kw)) ? null : b.dataset.kw;
+    F.page = 1;
     render();
   });
   const all = $('#chipAll');
@@ -281,7 +285,13 @@ function cardHtml(it) {
       ? `<span class="tag low">${it.comments} تعليق</span>`
       : `<span class="tag comp">${it.comments} تعليق</span>`);
   const hasText = !!(S.texts[it.id] || '').trim();
+  const img = S.images[it.id];
+  const initial = (cat ? cat.name : it.title || '؟').trim().charAt(0);
   return `<article class="card ${hits.length ? 'matched' : ''} ${done ? 'done' : ''}" data-id="${esc(it.id)}">
+    <div class="thumb">
+      ${img ? `<img src="${img}" alt="صورة ${esc(it.title)}">` : `<span class="ph">${esc(initial)}</span>`}
+      <button class="add" data-img="${esc(it.id)}">${img ? 'تغيير الصورة' : 'إضافة صورة'}</button>
+    </div>
     <div class="card-top">
       <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
       <button class="star ${saved ? 'on' : ''}" data-star="${esc(it.id)}" title="حفظ">
@@ -309,15 +319,83 @@ function cardHtml(it) {
   </article>`;
 }
 
+function renderPager(pages, total) {
+  const el = $('#pager');
+  if (!el) return;
+  if (total === 0) { el.innerHTML = ''; return; }
+  const btn = (label, page, cls, disabled) =>
+    `<button class="${cls || ''}" data-page="${page}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+  let html = btn('السابق', F.page - 1, '', F.page === 1);
+  const windowPages = [];
+  for (let p = 1; p <= pages; p++) {
+    if (p === 1 || p === pages || Math.abs(p - F.page) <= 1) windowPages.push(p);
+  }
+  let last = 0;
+  windowPages.forEach(p => {
+    if (last && p - last > 1) html += '<button disabled>…</button>';
+    html += btn(String(p), p, p === F.page ? 'on' : '', false);
+    last = p;
+  });
+  html += btn('التالي', F.page + 1, '', F.page === pages);
+  html += `<span class="info">صفحة ${F.page} من ${pages}</span>`;
+  el.innerHTML = html;
+  el.querySelectorAll('[data-page]').forEach(b => b.onclick = () => {
+    const p = Number(b.dataset.page);
+    if (!p || p < 1 || p > pages || p === F.page) return;
+    F.page = p;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+function pickImage(id) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 520;
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        try {
+          S.images[id] = canvas.toDataURL('image/jpeg', 0.72);
+          save.images();
+          render();
+          toast('اتحفظت الصورة في متصفحك');
+        } catch (e) {
+          toast('المساحة في المتصفح امتلت. امسح صور قديمة الأول.');
+        }
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  };
+  input.click();
+}
+
 function render() {
   renderStats();
   renderKwBar();
   const list = visibleItems();
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if (F.page > pages) F.page = pages;
+  if (F.page < 1) F.page = 1;
+  const start = (F.page - 1) * PAGE_SIZE;
+  const pageItems = list.slice(start, start + PAGE_SIZE);
   const grid = $('#list');
-  grid.innerHTML = list.map(cardHtml).join('');
+  grid.innerHTML = pageItems.map(cardHtml).join('');
   $('#empty').hidden = list.length > 0;
   $('#listCount').textContent = `${list.length} من ${DATA.items.length}`;
   $('#listTitle').textContent = F.kw ? `طلبات فيها «${F.kw}»` : 'الطلبات';
+  renderPager(pages, list.length);
 
   grid.querySelectorAll('[data-star]').forEach(b => b.onclick = () => {
     const id = b.dataset.star;
@@ -326,6 +404,7 @@ function render() {
     save.bookmarks(); render();
   });
   grid.querySelectorAll('[data-write]').forEach(b => b.onclick = () => openComposer(b.dataset.write));
+  grid.querySelectorAll('[data-img]').forEach(b => b.onclick = () => pickImage(b.dataset.img));
 }
 
 /* ============================================================
@@ -656,11 +735,11 @@ function applyUi() {
    10. wiring
    ============================================================ */
 function wire() {
-  $('#search').addEventListener('input', e => { F.q = e.target.value; render(); });
-  $('#sort').addEventListener('change', e => { F.sort = e.target.value; render(); });
-  $('#cat').addEventListener('change', e => { F.cat = e.target.value; render(); });
-  $('#onlyMatch').addEventListener('change', e => { F.onlyMatch = e.target.checked; render(); });
-  $('#onlySaved').addEventListener('change', e => { F.onlySaved = e.target.checked; render(); });
+  $('#search').addEventListener('input', e => { F.q = e.target.value; F.page = 1; render(); });
+  $('#sort').addEventListener('change', e => { F.sort = e.target.value; F.page = 1; render(); });
+  $('#cat').addEventListener('change', e => { F.cat = e.target.value; F.page = 1; render(); });
+  $('#onlyMatch').addEventListener('change', e => { F.onlyMatch = e.target.checked; F.page = 1; render(); });
+  $('#onlySaved').addEventListener('change', e => { F.onlySaved = e.target.checked; F.page = 1; render(); });
 
   $('#btnTheme').onclick = () => {
     S.ui.theme = S.ui.theme === 'dark' ? 'light' : 'dark';
@@ -827,7 +906,7 @@ function wire() {
 
   $('#resetState').onclick = () => {
     if (!confirm('هيتشال كل حاجة محفوظة في المتصفح: الكلمات، الملف، المفتاح، المحفوظات. متأكد؟')) return;
-    ['kr_keywords', 'kr_profile', 'kr_ai', 'kr_ui', 'kr_bookmarks', 'kr_done', 'kr_manual', 'kr_texts'].forEach(LS.del);
+    ['kr_keywords', 'kr_profile', 'kr_ai', 'kr_ui', 'kr_bookmarks', 'kr_done', 'kr_manual', 'kr_texts', 'kr_images'].forEach(LS.del);
     location.reload();
   };
 
