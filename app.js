@@ -160,11 +160,17 @@ function matchedKeywords(item) {
 }
 
 function categoryOf(item) {
-  const t = textOf(item);
+  const tTitle = norm(item.title || '');
+  const tBody = norm([item.description, (item.keywords || []).join(' ')].join(' '));
   let best = null, bestScore = 0;
   CATEGORIES.forEach(c => {
     let score = 0;
-    c.kw.forEach(k => { if (t.includes(norm(k))) score++; });
+    c.kw.forEach(k => {
+      const nk = norm(k);
+      if (!nk) return;
+      if (tTitle.includes(nk)) score += 3;
+      else if (tBody.includes(nk)) score += 1;
+    });
     if (score > bestScore) { bestScore = score; best = c; }
   });
   return best;
@@ -314,15 +320,17 @@ const PLANS = {
   dev: ['أفهم التفاصيل وأقسّم الشغل لمهام صغيرة لكل واحدة مدة محددة', 'أنفّذ وأختبر كل جزء قبل ما أنتقل للي بعده', 'أسلّم الكود موثّق ومعاه خطوات التشغيل'],
   video: ['أرتّب السكربت والمشاهد قبل التنفيذ عشان نقلّل دورات المراجعة', 'أنفّذ النسخة الأولى بالمونتاج والموشن المطلوب', 'أعدّل الإيقاع والألوان لحد النسخة النهائية الجاهزة للنشر'],
   marketing: ['أراجع الوضع الحالي وأحدد الجمهور والرسالة بدقة', 'أجهّز خطة الحملات والمحتوى بمقاييس واضحة', 'أتابع النتائج وأعدّل أسبوعيًا مع تقرير بسيط'],
-  content: ['أقرأ المادة وأرتّب النقاط الأساسية قبل الكتابة', 'أكتب وأراجع لغويًا وأتأكد من دقة المعلومات', 'أسلّم الملف بصيغة قابلة للتعديل'],
+  content: ['أقرأ المادة كاملة وأرتّب الملاحظات على مواضعها في الملف', 'أراجع المنهجية والمصادر والتوثيق وأحدد كل تعارض أو تكرار', 'أسلّم ملاحظات محددة مع صياغة بديلة لكل تعديل، مرتبة بالأولوية'],
   audio: ['أجهّز النص ونبرة القراءة المناسبة للاستخدام', 'أسجّل بجودة استوديو وأنقّي الصوت', 'أسلّم الملفات بالصيغ اللي تحتاجها'],
   data: ['أحدد الحقول والمصادر المطلوبة بدقة قبل الجمع', 'أجمع البيانات وأراجعها مراجعة مزدوجة', 'أسلّم ملف منظّم وجاهز للاستخدام'],
   business: ['أراجع المستندات والحسابات الحالية', 'أجهّز الملفات بالقوالب المطلوبة', 'أسلّم مع شرح مختصر لكل بند'],
   general: ['أفهم المطلوب بالتفصيل وأقترح خطة ومدة قبل البدء', 'أنفّذ على مراحل وتشوف كل مرحلة قبل اللي بعدها', 'أعدّل حسب ملاحظاتك لحد التسليم النهائي']
 };
 
+const isLatin = (s) => /^[A-Za-z]/.test(String(s || ''));
+
 const OPENERS = {
-  pro: (n) => n ? `أهلاً أستاذ ${n}،` : 'أهلاً،',
+  pro: (n) => n ? (isLatin(n) ? `أهلاً ${n}،` : `أهلاً أستاذ ${n}،`) : 'أهلاً،',
   friendly: (n) => n ? `أهلاً ${n}،` : 'أهلاً،',
   short: (n) => n ? `أهلاً ${n}،` : 'أهلاً،'
 };
@@ -338,25 +346,37 @@ function cleanDesc(s) {
 function requirements(item, max) {
   const raw = cleanDesc(item.description);
   if (!raw) return [];
-  const parts = raw
-    .split(/\n|•|●|\u2022|(?:\s-\s)|(?:\.\s)|\u061F/ )
-    .map(p => p.replace(/^[\s\-•*]+/, '').trim())
-    .filter(p => p.length >= 14 && p.length <= 160);
+  const cleaned = raw
+    .replace(/([.؟!؛])\s*/g, '$1\n')
+    .replace(/،\s+/g, '،\n')
+    .replace(/\n{2,}/g, '\n');
+  const parts = cleaned
+    .split('\n')
+    .map(p => p.replace(/^[\s\-•*●–—]+/, '').replace(/[،.\s]+$/, '').trim())
+    .filter(p => p.length >= 18 && p.length <= 200)
+    .filter(p => !(/:$/.test(p) && p.length < 80))
+    .filter(p => !/^(السلام|أهلا|اهلا|مرحبا|تحياتي|شكرا|لو سمحت)/.test(p));
   const seen = new Set();
   const out = [];
   for (const p of parts) {
-    const k = norm(p).slice(0, 40);
+    const k = norm(p).slice(0, 36);
     if (seen.has(k)) continue;
     seen.add(k);
     out.push(p);
     if (out.length >= max) break;
+  }
+  if (!out.length) {
+    const first = raw.split(/[.؟!]/)[0].trim();
+    if (first.length > 20) out.push(first.slice(0, 160));
   }
   return out;
 }
 
 function buildProposal(item, opts) {
   const cat = categoryOf(item);
-  const plan = PLANS[cat ? cat.id : 'general'] || PLANS.general;
+  const catId = cat ? cat.id : '';
+  const coreCats = ['design', 'web', 'dev', 'video', 'marketing'];
+  const plan = PLANS[catId] || PLANS.general;
   const tone = opts.tone || 'pro';
   const len = opts.len || 'm';
   const name = firstName(item.author);
@@ -382,7 +402,7 @@ function buildProposal(item, opts) {
     plan.forEach((p, i) => lines.push(`${i + 1}. ${p}`));
   }
 
-  if (len !== 's') {
+  if (len !== 's' && coreCats.includes(catId)) {
     const relSkills = skills.slice(0, 4).join('، ');
     if (bio || relSkills) {
       lines.push(`الخلفية: ${bio}${relSkills ? ` أهم أدواتي: ${relSkills}.` : ''}`);
@@ -397,12 +417,12 @@ function buildProposal(item, opts) {
     const bits = [];
     if (opts.price) bits.push(`السعر: ${opts.price}`);
     if (opts.days) bits.push(`المدة: ${opts.days}`);
-    lines.push(bits.join(' — ') + '.');
+    lines.push(bits.join('، ') + '.');
   } else if (tone !== 'short') {
     lines.push('السعر والمدة بنحددهم بدقة أول ما أعرف التفاصيل النهائية، وأقدر أبدأ فورًا بعد الاتفاق.');
   }
 
-  if (links.length) {
+  if (links.length && coreCats.includes(catId)) {
     lines.push('أعمال سابقة تقدر تشوفها:');
     links.forEach(l => lines.push(`• ${l.name}: ${l.url}`));
   }
