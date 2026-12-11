@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رادار خمسات - طلبات الخدمات وعروض جاهزة</title>
+<meta name="description" content="لوحة لمتابعة طلبات الخدمات على مجتمع خمسات: بحث بالكلمات الدلالية، وكتابة عرض جاهز للنسخ لكل طلب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.5" opacity=".35"/>
+        <circle cx="24" cy="24" r="13" stroke="currentColor" stroke-width="2.5" opacity=".6"/>
+        <circle cx="24" cy="24" r="4.5" fill="currentColor"/>
+        <path d="M24 24 L39 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="36" cy="14" r="3.2" fill="currentColor" class="pulse"/>
+      </svg>
+    </div>
+    <div>
+      <h1>رادار خمسات</h1>
+      <p>طلبات الخدمات غير الموجودة، وعرض جاهز لكل طلب</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="sync" id="syncInfo">جار التحميل…</span>
+    <button class="btn ghost" id="btnRefresh" title="يعيد قراءة البيانات المحفوظة من آخر مزامنة">
+      <svg viewBox="0 0 24 24" class="i"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" /></svg>
+      تحديث
+    </button>
+    <button class="btn ghost" id="btnAdd" title="أضف طلبًا لصقته بنفسك">
+      <svg viewBox="0 0 24 24" class="i"><path d="M12 5v14M5 12h14" /></svg>
+      إضافة طلب
+    </button>
+    <button class="btn ghost" id="btnSettings">
+      <svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4 1.7 1.7 0 0 0-1.6 0z"/></svg>
+      الإعدادات
+    </button>
+    <button class="btn icon" id="btnTheme" title="تبديل الوضع الليلي">
+      <svg viewBox="0 0 24 24" class="i" id="themeIcon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="stats" id="stats"></section>
+
+  <section class="toolbar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" class="i search-i"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="ابحث في العنوان والوصف والكلمات… مثال: ووردبريس، شعار، مونتاج" autocomplete="off">
+      <kbd id="searchHint">/</kbd>
+    </div>
+    <select id="sort" title="الترتيب">
+      <option value="new">الأحدث أولًا</option>
+      <option value="old">الأقدم أولًا</option>
+      <option value="lowcomp">أقل منافسة (تعليقات أقل)</option>
+      <option value="hot">الأكثر تفاعلًا</option>
+    </select>
+    <select id="cat" title="التصنيف"></select>
+    <label class="switch">
+      <input type="checkbox" id="onlyMatch">
+      <span>المطابق لكلماتي</span>
+    </label>
+    <label class="switch">
+      <input type="checkbox" id="onlySaved">
+      <span>المحفوظة</span>
+    </label>
+  </section>
+
+  <section class="kwbar" id="kwBar" aria-label="كلماتي الدلالية"></section>
+
+  <section class="listhead">
+    <h2 id="listTitle">الطلبات</h2>
+    <span class="count" id="listCount"></span>
+  </section>
+
+  <section class="grid" id="list"></section>
+
+  <section class="empty" id="empty" hidden>
+    <p>مفيش طلبات مطابقة للفلتر الحالي.</p>
+    <button class="btn ghost" onclick="document.getElementById('search').value='';document.getElementById('onlyMatch').checked=false;document.getElementById('onlySaved').checked=false;document.getElementById('cat').value='';window.KR.render()">امسح الفلاتر</button>
+  </section>
+
+  <footer class="foot">
+    <p>
+      البيانات من صفحة <a href="https://khamsat.com/community/requests" target="_blank" rel="noopener">طلبات الخدمات غير الموجودة</a> على خمسات.
+      الصفحة بتقرأ الصفحات العامة بس، ومفيش أي نشر أو تقديم تلقائي: انت اللي بتنسخ العرض وتلصقه بنفسك.
+    </p>
+    <p class="muted">آخر مزامنة للتفاصيل: <span id="footSync">—</span></p>
+  </footer>
+</main>
+
+<!-- ============ composer drawer ============ -->
+<aside class="drawer" id="composer" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <span class="eyebrow">عرض جاهز</span>
+      <h3 id="cTitle">—</h3>
+      <div class="drawer-meta" id="cMeta"></div>
+    </div>
+    <button class="btn icon" id="cClose" title="إغلاق">
+      <svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <details class="req-box">
+      <summary>نص الطلب الأصلي</summary>
+      <p id="cRequestText"></p>
+    </details>
+
+    <div class="row2">
+      <label>النبرة
+        <select id="cTone">
+          <option value="pro">احترافي</option>
+          <option value="friendly">ودّي ومباشر</option>
+          <option value="short">مختصر جدًا</option>
+        </select>
+      </label>
+      <label>الطول
+        <select id="cLen">
+          <option value="m">متوسط</option>
+          <option value="s">قصير</option>
+          <option value="l">مفصّل</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row2">
+      <label>السعر (اختياري)
+        <input id="cPrice" type="text" placeholder="مثال: 150 دولار / 2500 جنيه">
+      </label>
+      <label>المدة (اختياري)
+        <input id="cDays" type="text" placeholder="مثال: 3 أيام">
+      </label>
+    </div>
+
+    <fieldset class="links-pick">
+      <legend>أعمال تذكرها في العرض</legend>
+      <div id="cLinks"></div>
+    </fieldset>
+
+    <div class="gen-actions">
+      <button class="btn primary" id="cGen">
+        <svg viewBox="0 0 24 24" class="i"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.4"/></svg>
+        توليد عرض
+      </button>
+      <button class="btn ai" id="cAi" title="يحتاج مفتاح API في الإعدادات">
+        <svg viewBox="0 0 24 24" class="i"><path d="M12 2.5 14 8l5.5 2-5.5 2-2 5.5-2-5.5L4.5 10 10 8z"/></svg>
+        بالذكاء الاصطناعي
+      </button>
+    </div>
+    <p class="hint" id="cAiHint">مولّد الذكاء الاصطناعي بيتفعّل لما تحط مفتاحك في الإعدادات. التوليد العادي شغال من غير إنترنت.</p>
+
+    <label class="out-label">العرض (تقدر تعدّل فيه قبل النسخ)
+      <textarea id="cOut" rows="14" placeholder="اضغط «توليد عرض» وهتلاقي العرض هنا…"></textarea>
+    </label>
+
+    <div class="drawer-foot">
+      <button class="btn primary" id="cCopy">نسخ العرض</button>
+      <button class="btn ghost" id="cCopyOpen">نسخ وفتح الطلب</button>
+      <button class="btn ghost" id="cDone">علّمني إنى قدّمت</button>
+      <a class="btn ghost" id="cOpen" target="_blank" rel="noopener">فتح على خمسات</a>
+    </div>
+    <p class="hint small" id="cStatus"></p>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- ============ settings ============ -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>الإعدادات</h3>
+      <button class="btn icon" data-close="settingsModal"><svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <section class="set">
+        <h4>كلماتي الدلالية</h4>
+        <p class="hint">كل كلمة بتتحوّل لشيب في الشريط فوق، والطلبات اللي فيها الكلمة بتتعلّم كـ«مطابق». اكتب الكلمة واضغط Enter.</p>
+        <div class="taginput" id="kwInputWrap">
+          <div class="tags" id="kwTags"></div>
+          <input id="kwInput" type="text" placeholder="أضف كلمة…">
+        </div>
+      </section>
+
+      <section class="set">
+        <h4>ملفي التعريفي (بيستخدمه مولّد العروض)</h4>
+        <label>نبذة قصيرة عنك
+          <textarea id="pBio" rows="3"></textarea>
+        </label>
+        <label>مهاراتك (سطر لكل مهارة)
+          <textarea id="pSkills" rows="4"></textarea>
+        </label>
+        <label>روابط أعمالك (اسم | رابط، سطر لكل رابط)
+          <textarea id="pLinks" rows="4" placeholder="Nootbad | https://…"></textarea>
+        </label>
+      </section>
+
+      <section class="set">
+        <h4>الذكاء الاصطناعي (اختياري)</h4>
+        <p class="hint">
+          التوليد العادي شغال من غير أي مفتاح. لو عايز صياغة بالذكاء الاصطناعي، حط مفتاحك هنا:
+          المفتاح بيتخزن في المتصفح ده بس (localStorage) ومش بيتبعت لأي مكان غير مزوّد الخدمة اللي تختاره.
+          لما تستخدم الزر، نص الطلب وملفك التعريفي بيتبعتوا للمزوّد.
+        </p>
+        <div class="row2">
+          <label>المزوّد
+            <select id="aiProvider">
+              <option value="gemini">Google Gemini</option>
+              <option value="openai">OpenAI-compatible</option>
+            </select>
+          </label>
+          <label>الموديل
+            <input id="aiModel" type="text" placeholder="gemini-2.5-flash">
+          </label>
+        </div>
+        <label id="aiKeyWrap">مفتاح API
+          <input id="aiKey" type="password" placeholder="AIza…" autocomplete="off">
+        </label>
+        <label id="aiBaseWrap" hidden>Base URL
+          <input id="aiBase" type="text" placeholder="https://api.openai.com/v1">
+        </label>
+        <div class="gen-actions">
+          <button class="btn ghost" id="aiModels">جلب الموديلات المتاحة</button>
+          <button class="btn ghost" id="aiTest">اختبار الاتصال</button>
+        </div>
+        <p class="hint small" id="aiStatus"></p>
+      </section>
+
+      <section class="set">
+        <h4>العرض</h4>
+        <label>حجم الخط: <span id="fontVal">16</span>px
+          <input type="range" id="fontRange" min="14" max="22" step="1" value="16">
+        </label>
+        <div class="row2">
+          <button class="btn ghost" id="exportState">تصدير إعداداتي (JSON)</button>
+          <button class="btn ghost" id="resetState">مسح كل الإعدادات</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ============ add manual request ============ -->
+<div class="modal" id="addModal" hidden>
+  <div class="modal-card narrow">
+    <div class="modal-head">
+      <h3>إضافة طلب يدوي</h3>
+      <button class="btn icon" data-close="addModal"><svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="hint">
+        تفاصيل الطلبات بتتحدّثش تلقائيًا (خمسات بتحمي صفحات الطلبات بحماية متصفح). لو الطلب جديد ومش هنا، افتحه من خمسات والصق عنوانه ونصه.
+      </p>
+      <label>العنوان <input id="addTitle" type="text" placeholder="مثال: مطلوب مصمم هوية بصرية"></label>
+      <label>النص <textarea id="addDesc" rows="6" placeholder="الصق نص الطلب من صفحة خمسات…"></textarea></label>
+      <label>الرابط <input id="addUrl" type="text" placeholder="https://khamsat.com/community/requests/…"></label>
+      <div class="drawer-foot">
+        <button class="btn primary" id="addSave">إضافة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
