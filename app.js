@@ -710,7 +710,8 @@ function wire() {
     }
   };
 
-  $('#cPrompt').onclick = async () => {
+  const promptBtn = $('#cPrompt');
+  if (promptBtn) promptBtn.onclick = async () => {
     if (!currentItem) return;
     const ok = await copyText(aiPrompt(currentItem, composerOpts()));
     toast(ok ? 'اتنسخ البرومبت. الصقه في ChatGPT أو Gemini وارجع النص هنا.' : 'النسخ فشل');
