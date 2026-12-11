@@ -139,6 +139,12 @@ select:focus,input:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
 .chip .n{background:var(--panel-2);border-radius:999px;padding:0 7px;font-size:.72rem}
 .chip.zero{opacity:.45}
 
+.stale{
+  margin:0 0 12px;padding:9px 14px;border-radius:12px;font-size:.8rem;
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--text);
+}
+
 /* ============ list ============ */
 .listhead{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
 .listhead h2{font-size:1.05rem;font-weight:700}
