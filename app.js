@@ -813,6 +813,15 @@ function renderSync() {
   const s = DATA.syncedAt ? fmtDate(DATA.syncedAt) : '—';
   $('#syncInfo').textContent = `تفاصيل آخر مزامنة: ${s}`;
   $('#footSync').textContent = s;
+  const t = DATA.syncedAt ? new Date(DATA.syncedAt).getTime() : 0;
+  const hours = t ? (Date.now() - t) / 3600000 : 999;
+  const el = $('#staleNote');
+  if (hours > 12) {
+    el.hidden = false;
+    el.textContent = `آخر مزامنة للتفاصيل كانت ${Math.floor(hours)} ساعة فاتت. أي طلب جديد مش موجود هنا: افتحه من خمسات واضغط «إضافة طلب» والصق نصه، وبعدها تقدر تكتب عليه عرض.`;
+  } else {
+    el.hidden = true;
+  }
 }
 
 /* ============================================================
