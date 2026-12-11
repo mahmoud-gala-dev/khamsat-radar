@@ -36,7 +36,8 @@ const S = {
   ui: LS.get('kr_ui', DEFAULTS.ui),
   bookmarks: LS.get('kr_bookmarks', []),
   done: LS.get('kr_done', {}),
-  manual: LS.get('kr_manual', [])
+  manual: LS.get('kr_manual', []),
+  texts: LS.get('kr_texts', {})
 };
 const save = {
   keywords: () => LS.set('kr_keywords', S.keywords),
@@ -45,7 +46,8 @@ const save = {
   ui: () => LS.set('kr_ui', S.ui),
   bookmarks: () => LS.set('kr_bookmarks', S.bookmarks),
   done: () => LS.set('kr_done', S.done),
-  manual: () => LS.set('kr_manual', S.manual)
+  manual: () => LS.set('kr_manual', S.manual),
+  texts: () => LS.set('kr_texts', S.texts)
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -216,7 +218,7 @@ function renderStats() {
     <div class="stat"><b>${all.length}</b><span>طلب محمّل</span></div>
     <div class="stat hot"><b>${fresh}</b><span>جديد آخر ٢٤ ساعة</span></div>
     <div class="stat good"><b>${matched}</b><span>مطابق لكلماتك</span></div>
-    <div class="stat"><b>${lowComp}</b><span>منافسة أقل (١٥ تعليق أو أقل)</span></div>
+    <div class="stat"><b>${lowComp}</b><span>تفاعل قليل (١٥ تعليق أو أقل)</span></div>
     <div class="stat"><b>${doneCount}</b><span>قدّمت فيها عرض</span></div>`;
 }
 
@@ -252,11 +254,11 @@ function cardHtml(it) {
   const saved = S.bookmarks.includes(it.id);
   const done = S.done[it.id];
   const compTag = it.comments == null
-    ? `<span class="tag">تعليقات غير معروفة</span>`
+    ? `<span class="tag">التعليقات غير معروفة</span>`
     : (it.comments <= 15
-      ? `<span class="tag low">${it.comments} تعليق (فرصة)</span>`
+      ? `<span class="tag low">${it.comments} تعليق</span>`
       : `<span class="tag comp">${it.comments} تعليق</span>`);
-  const desc = it.description || 'التفاصيل مش محمّلة في المزامنة. افتح الطلب على خمسات تشوف النص الكامل.';
+  const hasText = !!(S.texts[it.id] || '').trim();
   return `<article class="card ${hits.length ? 'matched' : ''} ${done ? 'done' : ''}" data-id="${esc(it.id)}">
     <div class="card-top">
       <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
@@ -268,12 +270,11 @@ function cardHtml(it) {
       ${cat ? `<span class="tag">${cat.name}</span>` : ''}
       ${hits.slice(0, 4).map(k => `<span class="tag hit">${esc(k)}</span>`).join('')}
       ${compTag}
+      ${hasText ? `<span class="tag low">فيه نص محفوظ</span>` : ''}
       ${done ? `<span class="tag low">قدّمت عرض</span>` : ''}
     </div>
-    <p class="desc" data-desc>${esc(desc)}</p>
     <div class="card-meta">
-      <span>${esc(it.author || '')}</span><span class="sep">•</span>
-      <span>${timeAgo(it.posted_at)}</span>
+      <span>نُشر ${timeAgo(it.posted_at)}</span>
       ${it.last_activity_at && it.last_activity_at !== it.posted_at ? `<span class="sep">•</span><span>آخر تفاعل ${timeAgo(it.last_activity_at)}</span>` : ''}
     </div>
     <div class="card-foot">
@@ -281,8 +282,7 @@ function cardHtml(it) {
         <svg viewBox="0 0 24 24" class="i"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="m14 6 4 4"/></svg>
         اكتب عرض
       </button>
-      <a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">فتح على خمسات</a>
-      <button class="more" data-more="${esc(it.id)}">اقرأ النص</button>
+      <a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">افتح على خمسات</a>
     </div>
   </article>`;
 }
@@ -304,11 +304,6 @@ function render() {
     save.bookmarks(); render();
   });
   grid.querySelectorAll('[data-write]').forEach(b => b.onclick = () => openComposer(b.dataset.write));
-  grid.querySelectorAll('[data-more]').forEach(b => b.onclick = () => {
-    const p = b.closest('.card').querySelector('[data-desc]');
-    p.classList.toggle('open');
-    b.textContent = p.classList.contains('open') ? 'اخفي النص' : 'اقرأ النص';
-  });
 }
 
 /* ============================================================
@@ -343,8 +338,8 @@ function cleanDesc(s) {
     .trim();
 }
 
-function requirements(item, max) {
-  const raw = cleanDesc(item.description);
+function requirements(item, max, pasted) {
+  const raw = cleanDesc(pasted || '');
   if (!raw) return [];
   const cleaned = raw
     .replace(/([.؟!؛])\s*/g, '$1\n')
@@ -380,7 +375,8 @@ function buildProposal(item, opts) {
   const tone = opts.tone || 'pro';
   const len = opts.len || 'm';
   const name = firstName(item.author);
-  const reqs = requirements(item, len === 'l' ? 4 : len === 's' ? 2 : 3);
+  const pasted = (opts.text || '').trim();
+  const reqs = requirements(item, len === 'l' ? 4 : len === 's' ? 2 : 3, pasted);
   const links = (S.profile.links || []).filter(l => (opts.links || []).includes(l.id));
   const bio = (S.profile.bio || '').trim();
   const skills = (S.profile.skills || '').split('\n').map(s => s.trim()).filter(Boolean);
@@ -452,7 +448,7 @@ function aiPrompt(item, opts) {
 
 الطلب:
 - العنوان: ${item.title}
-- الوصف: ${cleanDesc(item.description).slice(0, 1500) || '(غير متوفر، اعتمد على العنوان)'}
+- الوصف: ${cleanDesc(opts.text || '').slice(0, 1500) || '(غير متوفر، اعتمد على العنوان)'}
 - التصنيف: ${cat ? cat.name : 'غير محدد'}
 - صاحب الطلب: ${item.author || 'غير معروف'}
 - عدد التعليقات الحالية: ${item.comments == null ? 'غير معروف' : item.comments}
@@ -544,7 +540,7 @@ function openComposer(id) {
     <span>${timeAgo(item.posted_at)}</span>
     ${item.comments != null ? `<span>${item.comments} تعليق</span>` : ''}
     ${S.done[item.id] ? `<span style="color:var(--ok)">قدّمت عرض ${fmtDate(S.done[item.id])}</span>` : ''}`;
-  $('#cRequestText').textContent = item.description || 'مفيش نص محمّل. افتح الطلب على خمسات.';
+  $('#cReq').value = S.texts[item.id] || '';
   $('#cOpen').href = item.url;
   $('#cOut').value = '';
   $('#cStatus').textContent = '';
@@ -570,6 +566,7 @@ function closeComposer() {
 
 function composerOpts() {
   return {
+    text: $('#cReq').value.trim(),
     tone: $('#cTone').value,
     len: $('#cLen').value,
     price: $('#cPrice').value.trim(),
@@ -662,7 +659,10 @@ function wire() {
 
   $('#cGen').onclick = () => {
     if (!currentItem) return;
-    const text = buildProposal(currentItem, composerOpts());
+    const opts = composerOpts();
+    S.texts[currentItem.id] = opts.text;
+    save.texts();
+    const text = buildProposal(currentItem, opts);
     $('#cOut').value = text;
     $('#cStatus').textContent = 'اتولّد محليًا بدون إنترنت. عدّل براحتك قبل النسخ.';
   };
@@ -674,7 +674,10 @@ function wire() {
     btn.disabled = true;
     $('#cStatus').textContent = 'بيكتب العرض بالذكاء الاصطناعي…';
     try {
-      const text = await aiGenerate(currentItem, composerOpts());
+      const opts = composerOpts();
+      S.texts[currentItem.id] = opts.text;
+      save.texts();
+      const text = await aiGenerate(currentItem, opts);
       $('#cOut').value = text;
       $('#cStatus').textContent = 'العرض جاهز من ' + (S.ai.provider === 'gemini' ? 'Gemini' : 'المزوّد') + '. راجعه قبل النسخ.';
     } catch (e) {
@@ -776,7 +779,7 @@ function wire() {
 
   $('#resetState').onclick = () => {
     if (!confirm('هيتشال كل حاجة محفوظة في المتصفح: الكلمات، الملف، المفتاح، المحفوظات. متأكد؟')) return;
-    ['kr_keywords', 'kr_profile', 'kr_ai', 'kr_ui', 'kr_bookmarks', 'kr_done', 'kr_manual'].forEach(LS.del);
+    ['kr_keywords', 'kr_profile', 'kr_ai', 'kr_ui', 'kr_bookmarks', 'kr_done', 'kr_manual', 'kr_texts'].forEach(LS.del);
     location.reload();
   };
 
