@@ -17,12 +17,23 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # خمسات بترد على الطلبات العادية بصفحة تحدي AWS WAF، فبنفتح الصفحة
+      # بمتصفح حقيقي مرة واحدة في اليوم زي أي زائر.
+      - name: تجهيز المتصفح
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check playwright
+          python3 -m playwright install --with-deps chromium
+
       - name: قراءة صفحة الطلبات العامة من خمسات
-        run: python3 scripts/fetch_requests.py
+        run: python3 scripts/fetch_requests.py --browser
 
       - name: حفظ التغييرات
         run: |

@@ -65,6 +65,28 @@ def fetch(url: str):
         return body, res.status, res.headers.get("content-type", "")
 
 
+def fetch_with_browser(url: str) -> str:
+    """فتح الصفحة بمتصفح حقيقي (نفس اللي بيحصل لما حد يفتحها من جهازه).
+
+    خمسات بتحمي الصفحات العامة بحماية AWS WAF، والطلب العادي بياخد صفحة
+    تحدي 202 من غير محتوى. المتصفح بيعدّي التحدي طبيعي وبيجيب الصفحة.
+    """
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+        context = browser.new_context(locale="ar-EG", user_agent=UA, viewport={"width": 1280, "height": 900})
+        page = context.new_page()
+        page.goto(url, wait_until="domcontentloaded", timeout=90000)
+        try:
+            page.wait_for_selector("#topics .row-item", timeout=60000)
+        except Exception:
+            page.wait_for_timeout(5000)
+        html = page.content()
+        browser.close()
+    return html
+
+
 def clean_text(value: str) -> str:
     return re.sub(r"\s+", " ", unescape(value or "")).strip()
 
@@ -183,6 +205,7 @@ def merge(previous, fresh, now_dt):
 
 def main():
     from_file = None
+    use_browser = "--browser" in sys.argv
     if len(sys.argv) > 2 and sys.argv[1] == "--from-file":
         from_file = sys.argv[2]
 
@@ -194,18 +217,25 @@ def main():
         html = open(from_file, encoding="utf-8").read()
     else:
         html = ""
-        last_error = None
-        for attempt in (1, 2):
+        if use_browser:
             try:
-                html, status, ctype = fetch(SOURCE)
-                break
-            except urllib.error.HTTPError as exc:
-                status = exc.code
-                last_error = exc
-            except (urllib.error.URLError, OSError) as exc:
-                last_error = exc
-            if attempt == 1:
-                time.sleep(30)
+                html = fetch_with_browser(SOURCE)
+            except Exception as exc:  # noqa: BLE001 - نطبع السبب ونوقف
+                print(f"تعذّر فتح الصفحة بالمتصفح: {exc}", file=sys.stderr)
+                return 2
+        if not html:
+            last_error = None
+            for attempt in (1, 2):
+                try:
+                    html, status, ctype = fetch(SOURCE)
+                    break
+                except urllib.error.HTTPError as exc:
+                    status = exc.code
+                    last_error = exc
+                except (urllib.error.URLError, OSError) as exc:
+                    last_error = exc
+                if attempt == 1:
+                    time.sleep(30)
         if not html:
             print(f"تعذّر الوصول لخمسات: {last_error}", file=sys.stderr)
             return 2
