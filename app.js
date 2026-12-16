@@ -867,7 +867,7 @@ function wire() {
     $('#syncInfo').textContent = 'بيحدّث…';
     await loadData();
     render(); renderSync();
-    toast('تم تحديث البيانات من آخر مزامنة');
+    toast('تم تحديث البيانات من آخر سحب على خمسات');
   };
 
   $$('[data-close]').forEach(b => b.onclick = () => { $('#' + b.dataset.close).hidden = true; });
