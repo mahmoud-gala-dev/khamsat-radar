@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-16T10:57:56+00:00",
+ "generated_at": "2026-12-16T11:01:00+00:00",
  "source": "https://khamsat.com/community/requests",
- "count": 49,
+ "count": 50,
  "items": [
   {
    "id": "802384",
@@ -17,8 +17,8 @@
    "title": "مطلوب محترف انتاج فيديوهات بالذكاء الاصطناعي",
    "url": "https://khamsat.com/community/requests/802379-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%AD%D8%AA%D8%B1%D9%81-%D8%A7%D9%86%D8%AA%D8%A7%D8%AC-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
    "posted_at": "2026-12-16T09:28:02Z",
-   "last_activity_at": "2026-12-16T10:54:16Z",
-   "comments": 27,
+   "last_activity_at": "2026-12-16T10:58:55Z",
+   "comments": 28,
    "listed": true
   },
   {
@@ -62,8 +62,8 @@
    "title": "عايز template ل RFQ هيتبعت لاستشاريين",
    "url": "https://khamsat.com/community/requests/802362-%D8%B9%D8%A7%D9%8A%D8%B2-template-%D9%84-rfq-%D9%87%D9%8A%D8%AA%D8%A8%D8%B9%D8%AA-%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D9%8A%D9%8A%D9%86",
    "posted_at": "2026-12-15T19:24:56Z",
-   "last_activity_at": "2026-12-16T10:54:44Z",
-   "comments": 41,
+   "last_activity_at": "2026-12-16T10:59:15Z",
+   "comments": 42,
    "listed": true
   },
   {
@@ -80,8 +80,8 @@
    "title": "تحسين جودة صور وجمعها بملف pdf",
    "url": "https://khamsat.com/community/requests/802355-%D8%AA%D8%AD%D8%B3%D9%8A%D9%86-%D8%AC%D9%88%D8%AF%D8%A9-%D8%B5%D9%88%D8%B1-%D9%88%D8%AC%D9%85%D8%B9%D9%87%D8%A7-%D8%A8%D9%85%D9%84%D9%81-pdf",
    "posted_at": "2026-12-15T16:04:26Z",
-   "last_activity_at": "2026-12-16T10:49:50Z",
-   "comments": 65,
+   "last_activity_at": "2026-12-16T10:59:37Z",
+   "comments": 66,
    "listed": true
   },
   {
@@ -148,13 +148,22 @@
    "listed": true
   },
   {
+   "id": "802271",
+   "title": "مطلوب محررين لمجلة الكترونية يكتبون مقالات دورية",
+   "url": "https://khamsat.com/community/requests/802271-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%AD%D8%B1%D8%B1%D9%8A%D9%86-%D9%84%D9%85%D8%AC%D9%84%D8%A9-%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D9%8A%D9%83%D8%AA%D8%A8%D9%88%D9%86-%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D8%AF%D9%88%D8%B1%D9%8A%D8%A9",
+   "posted_at": "2026-12-13T18:21:54Z",
+   "last_activity_at": "2026-12-16T10:59:20Z",
+   "comments": 91,
+   "listed": true
+  },
+  {
    "id": "802262",
    "title": "برنامج محاسبي لمقدم خدمات",
    "url": "https://khamsat.com/community/requests/802262-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D9%8A-%D9%84%D9%85%D9%82%D8%AF%D9%85-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA",
    "posted_at": "2026-12-13T15:07:24Z",
    "last_activity_at": "2026-12-16T09:07:12Z",
    "comments": 106,
-   "listed": true
+   "listed": false
   },
   {
    "id": "802236",

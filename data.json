@@ -1,11 +1,11 @@
 {
- "synced_at": "2026-12-16T10:57:56+00:00",
+ "synced_at": "2026-12-16T11:01:00+00:00",
  "source": "https://khamsat.com/community/requests",
  "note": "عناوين وروابط وأوقات وعدد تعليقات فقط. نصوص الطلبات وأسماء أصحابها مش منشورة هنا.",
  "schedule": "تحديث تلقائي مرة واحدة في اليوم",
- "count": 49,
+ "count": 50,
  "listed_count": 25,
- "new_this_pull": 0,
+ "new_this_pull": 1,
  "items": [
   {
    "id": "802384",
@@ -23,7 +23,7 @@
    ],
    "comments": 4,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -31,7 +31,7 @@
    "title": "مطلوب محترف انتاج فيديوهات بالذكاء الاصطناعي",
    "url": "https://khamsat.com/community/requests/802379-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%AD%D8%AA%D8%B1%D9%81-%D8%A7%D9%86%D8%AA%D8%A7%D8%AC-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
    "posted_at": "2026-12-16T09:28:02Z",
-   "last_activity_at": "2026-12-16T10:54:16Z",
+   "last_activity_at": "2026-12-16T10:58:55Z",
    "keywords": [
     "محترف",
     "انتاج",
@@ -39,9 +39,9 @@
     "بالذكاء",
     "اصطناعي"
    ],
-   "comments": 27,
+   "comments": 28,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -56,7 +56,7 @@
    ],
    "comments": 4,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -75,7 +75,7 @@
    ],
    "comments": 12,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -93,7 +93,7 @@
    ],
    "comments": 33,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -114,7 +114,7 @@
    ],
    "comments": 13,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -122,16 +122,16 @@
    "title": "عايز template ل RFQ هيتبعت لاستشاريين",
    "url": "https://khamsat.com/community/requests/802362-%D8%B9%D8%A7%D9%8A%D8%B2-template-%D9%84-rfq-%D9%87%D9%8A%D8%AA%D8%A8%D8%B9%D8%AA-%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D9%8A%D9%8A%D9%86",
    "posted_at": "2026-12-15T19:24:56Z",
-   "last_activity_at": "2026-12-16T10:54:44Z",
+   "last_activity_at": "2026-12-16T10:59:15Z",
    "keywords": [
     "template",
     "RFQ",
     "هيتبعت",
     "لاستشاريين"
    ],
-   "comments": 41,
+   "comments": 42,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -150,7 +150,7 @@
    ],
    "comments": 59,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -158,7 +158,7 @@
    "title": "تحسين جودة صور وجمعها بملف pdf",
    "url": "https://khamsat.com/community/requests/802355-%D8%AA%D8%AD%D8%B3%D9%8A%D9%86-%D8%AC%D9%88%D8%AF%D8%A9-%D8%B5%D9%88%D8%B1-%D9%88%D8%AC%D9%85%D8%B9%D9%87%D8%A7-%D8%A8%D9%85%D9%84%D9%81-pdf",
    "posted_at": "2026-12-15T16:04:26Z",
-   "last_activity_at": "2026-12-16T10:49:50Z",
+   "last_activity_at": "2026-12-16T10:59:37Z",
    "keywords": [
     "تحسين",
     "جودة",
@@ -167,9 +167,9 @@
     "بملف",
     "pdf"
    ],
-   "comments": 65,
+   "comments": 66,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -190,7 +190,7 @@
    ],
    "comments": 43,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -207,7 +207,7 @@
    ],
    "comments": 102,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -223,7 +223,7 @@
    ],
    "comments": 48,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -241,7 +241,7 @@
    ],
    "comments": 69,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -256,7 +256,7 @@
    ],
    "comments": 95,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -271,7 +271,7 @@
    ],
    "comments": 80,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -289,7 +289,26 @@
    ],
    "comments": 69,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
+   "listed": true
+  },
+  {
+   "id": "802271",
+   "title": "مطلوب محررين لمجلة الكترونية يكتبون مقالات دورية",
+   "url": "https://khamsat.com/community/requests/802271-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%AD%D8%B1%D8%B1%D9%8A%D9%86-%D9%84%D9%85%D8%AC%D9%84%D8%A9-%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D9%8A%D9%83%D8%AA%D8%A8%D9%88%D9%86-%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D8%AF%D9%88%D8%B1%D9%8A%D8%A9",
+   "posted_at": "2026-12-13T18:21:54Z",
+   "last_activity_at": "2026-12-16T10:59:20Z",
+   "keywords": [
+    "محررين",
+    "لمجلة",
+    "كترونية",
+    "يكتبون",
+    "مقالات",
+    "دورية"
+   ],
+   "comments": 91,
+   "first_seen_at": "2026-12-16T11:01:00+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -307,7 +326,7 @@
    "comments": 106,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
    "last_seen_at": "2026-12-16T10:57:56+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802236",
@@ -322,7 +341,7 @@
    ],
    "comments": 120,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -343,7 +362,7 @@
    ],
    "comments": 99,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -362,7 +381,7 @@
    ],
    "comments": 59,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -381,7 +400,7 @@
    ],
    "comments": 3,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -452,7 +471,7 @@
    ],
    "comments": 94,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -701,7 +720,7 @@
    ],
    "comments": 43,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -785,7 +804,7 @@
    ],
    "comments": 93,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   },
   {
@@ -844,7 +863,7 @@
    ],
    "comments": 81,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T10:57:56+00:00",
+   "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": true
   }
  ]
