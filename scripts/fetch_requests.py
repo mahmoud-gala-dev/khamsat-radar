@@ -48,7 +48,8 @@ AR_DIACRITICS = re.compile(r"[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED]")
 TOKEN_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9+.#-]*|[\u0600-\u06FF]{2,}")
 
 
-def fetch(url: str) -> str:
+def fetch(url: str):
+    """ترجع (نص الصفحة، كود الحالة، نوع المحتوى)."""
     req = urllib.request.Request(
         url,
         headers={
@@ -61,7 +62,7 @@ def fetch(url: str) -> str:
     with urllib.request.urlopen(req, timeout=45) as res:
         charset = res.headers.get_content_charset() or "utf-8"
         body = res.read().decode(charset, "replace")
-    return body
+        return body, res.status, res.headers.get("content-type", "")
 
 
 def clean_text(value: str) -> str:
@@ -188,6 +189,7 @@ def main():
     now_dt = datetime.now(timezone.utc)
     now = iso(now_dt)
 
+    status = ctype = None
     if from_file:
         html = open(from_file, encoding="utf-8").read()
     else:
@@ -195,21 +197,27 @@ def main():
         last_error = None
         for attempt in (1, 2):
             try:
-                html = fetch(SOURCE)
+                html, status, ctype = fetch(SOURCE)
                 break
-            except (urllib.error.URLError, urllib.error.HTTPError, OSError) as exc:
+            except urllib.error.HTTPError as exc:
+                status = exc.code
                 last_error = exc
-                if attempt == 1:
-                    time.sleep(30)
+            except (urllib.error.URLError, OSError) as exc:
+                last_error = exc
+            if attempt == 1:
+                time.sleep(30)
         if not html:
             print(f"تعذّر الوصول لخمسات: {last_error}", file=sys.stderr)
             return 2
 
     fresh, complete = parse(html)
     if not complete:
+        m_title = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
         print(
             "الصفحة رجعت بشكل مش متوقع (حماية أو تغيير في الصفحة). "
-            "مفيش كتابة، وآخر نسخة شغالة زي ما هي.",
+            "مفيش كتابة، وآخر نسخة شغالة زي ما هي.\n"
+            f"status={status} type={ctype} len={len(html)} "
+            f"row_item={'row-item' in html} title={(m_title.group(1).strip()[:80] if m_title else '')!r}",
             file=sys.stderr,
         )
         return 2
