@@ -45,4 +45,8 @@ jobs:
           git config user.email "khamsat-radar-bot@users.noreply.github.com"
           git add data.json feed.json
           git commit -m "تحديث تلقائي للطلبات: $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          # لو حد دفع كوميت في نفس الوقت، بنعمل rebase ونجرب تاني مرة واحدة
+          if ! git push; then
+            git pull --rebase --autostash origin main
+            git push
+          fi
