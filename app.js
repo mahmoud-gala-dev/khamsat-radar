@@ -101,8 +101,9 @@ async function loadData() {
         const cur = map.get(it.id);
         cur.last_activity_at = it.last_activity_at || cur.last_activity_at;
         cur.title = it.title || cur.title;
+        if (it.listed != null) cur.listed = it.listed;
       } else {
-        map.set(it.id, { ...it, description: '', keywords: [], comments: null, source: 'feed' });
+        map.set(it.id, { ...it, description: '', keywords: [], comments: it.comments == null ? null : it.comments, source: 'feed' });
       }
     });
     DATA.feedAt = feed.generated_at || null;
@@ -241,8 +242,10 @@ function renderStats() {
   const matched = all.filter(i => matchedKeywords(i).length > 0).length;
   const lowComp = all.filter(i => i.comments != null && i.comments <= 15).length;
   const doneCount = Object.keys(S.done).length;
+  const listedCount = all.filter(i => i.listed !== false).length;
   $('#stats').innerHTML = `
-    <div class="stat"><b>${all.length}</b><span>طلب محمّل</span></div>
+    <div class="stat"><b>${all.length}</b><span>طلب في الأرشيف</span></div>
+    <div class="stat"><b>${listedCount}</b><span>لسه في قايمة خمسات</span></div>
     <div class="stat hot"><b>${fresh}</b><span>جديد آخر ٢٤ ساعة</span></div>
     <div class="stat good"><b>${matched}</b><span>مطابق لكلماتك</span></div>
     <div class="stat"><b>${lowComp}</b><span>تفاعل قليل (١٥ تعليق أو أقل)</span></div>
@@ -304,6 +307,7 @@ function cardHtml(it) {
       ${cat ? `<span class="tag">${cat.name}</span>` : ''}
       ${hits.slice(0, 4).map(k => `<span class="tag hit">${esc(k)}</span>`).join('')}
       ${compTag}
+      ${it.listed === false ? `<span class="tag">خرج من القايمة</span>` : ''}
       ${hasText ? `<span class="tag low">فيه نص محفوظ</span>` : ''}
       ${done ? `<span class="tag low">قدّمت عرض</span>` : ''}
     </div>
@@ -410,7 +414,7 @@ function render() {
 }
 
 /* ============================================================
-   6. proposal generator (offline)
+   6. proposal generator (offline, keyword-driven)
    ============================================================ */
 const PLANS = {
   design: ['أجهّز لك اتجاهين أو تلاتة للشكل قبل ما نختار، عشان نضرب صح من أول مرة', 'أنفّذ التصميم النهائي بمقاسات جاهزة للطباعة أو للنشر', 'أعدّل لحد ما الشكل يعجبك، وتستلم الملفات المفتوحة كمان'],
@@ -425,12 +429,79 @@ const PLANS = {
   general: ['أفهم المطلوب بالتفصيل وأقترح خطة ومدة قبل البدء', 'أنفّذ على مراحل وتشوف كل مرحلة قبل اللي بعدها', 'أعدّل حسب ملاحظاتك لحد التسليم النهائي']
 };
 
+/* إشارات مبنية على الكلمات الدلالية: كل إشارة بتضيف خطوة، ومخرج، وسؤال.
+   ده اللي بيخلّي العرض مبني على كلمات الطلب نفسه مش على قالب عام. */
+const SIGNALS = [
+  { k: ['ووردبريس', 'ووكومرس', 'wordpress', 'woocommerce'], name: 'موقع ووردبريس', step: 'أركّب القالب وأظبط الإضافات وأختبر السرعة والموبايل', out: 'موقع ووردبريس سريع وجاهز تديره من لوحة التحكم', ask: 'الاستضافة والدومين موجودين ولا محتاج أرشحلك الأنسب؟' },
+  { k: ['متجر', 'سلة', 'شوبيفاي', 'shopify', 'salla'], name: 'متجر إلكتروني', step: 'أجهّز المتجر بالمنتجات وطرق الدفع والشحن وربط الدومين', out: 'متجر جاهز للبيع مع شرح لإدارة الطلبات', ask: 'المنتجات جاهزة بصورة ووصف، ولا محتاج نساعدك في تجهيزها؟' },
+  { k: ['لاندنج', 'هبوط'], name: 'صفحة هبوط', step: 'أكتب هيكل الصفحة ورسالة العرض وأختبرها على الموبايل', out: 'صفحة هبوط سريعة بهدف واحد واضح', ask: 'عندك هوية وألوان متحددة ولا أبني الشكل من الأول؟' },
+  { k: ['موقع الكتروني', 'موقع ويب', 'ويبسايت', 'انشاء موقع', 'تصميم موقع', 'موقع شركة'], name: 'موقع', step: 'أبني الصفحات وأربطها وأختبرها على المتصفحات والموبايل', out: 'موقع كامل ومختبر مع نسخة تجريبية قبل النشر', ask: 'الصفحات المطلوبة محددة ولا نتفق على الهيكل مع بعض؟' },
+  { k: ['تسويق', 'اعلان', 'اعلانات', 'حملات', 'حملة اعلانية', 'ميديا باير', 'نسبه التحويل', 'متابعين'], name: 'تسويق وإعلانات', step: 'أحدد الجمهور والرسالة وأجهّز خطة الحملة بميزانية ومقاييس واضحة', out: 'خطة حملات جاهزة للتنفيذ مع تقرير نتائج دوري', ask: 'الميزانية الشهرية للإعلانات في حدود كام، والجمهور مستهدف جوه مصر ولا بره؟' },
+  { k: ['react', 'next', 'laravel', 'php', 'node', 'python', 'بايثون', 'api', 'بوت', 'سكربت', 'برنامج', 'نظام', 'crm', 'تطبيق', 'ابليكيشن'], name: 'نظام/برمجة', step: 'أفصل الواجهة عن قاعدة البيانات وأختبر كل حالة قبل التسليم', out: 'كود منظم وموثّق مع خطوات التشغيل', ask: 'في نظام قديم محتاج نربط بيه ولا نبدأ من الصفر؟' },
+  { k: ['شعار', 'لوجو', 'logo'], name: 'شعار', step: 'أشتغل على اتجاهين للشعار وأظبطه بأسود وأبيض وبالمقاسات الصغيرة', out: 'الشعار بصيغ SVG وPNG وبمقاسات السوشيال', ask: 'في ألوان أو رموز معينة حابب تكون في الشعار؟' },
+  { k: ['هوية', 'براند', 'brand'], name: 'هوية بصرية', step: 'أجهّز الألوان والخطوط واستخدام الشعار في التطبيقات', out: 'دليل هوية مختصر: ألوان، خطوط، وطريقة استخدام الشعار', ask: 'الهوية لمشروع جديد ولا تطوير لهوية موجودة؟' },
+  { k: ['واجهة', 'واجهات', 'ui', 'ux', 'figma'], name: 'تصميم واجهات', step: 'أصمّم الشاشات الأساسية وأظبط نسخة الموبايل', out: 'واجهات جاهزة للتسليم على Figma بكل حالات الشاشة', ask: 'في هوية موجودة ألتزم بها ولا أبني الشكل من الأول؟' },
+  { k: ['بوست', 'منشور', 'سوشيال', 'انستقرام', 'فيسبوك', 'تيك توك'], name: 'تصاميم سوشيال', step: 'أجهّز التصاميم بمقاسات كل منصة مع نسخة قابلة للتعديل', out: 'التصاميم بكل مقاسات النشر وملفات مفتوحة', ask: 'المحتوى والنصوص جاهزة ولا محتاج صياغة كمان؟' },
+  { k: ['طباعة', 'مطبوعات', 'بروشور', 'منيو', 'كارت', 'فلاير', 'pdf'], name: 'مطبوعات', step: 'أجهّز الملف بهوامش القص وعلامات الطباعة وأتأكد من الألوان', out: 'ملف جاهز للطباعة CMYK أو PDF حسب الاستخدام', ask: 'الطباعة عند مطبعة معينة ليها مقاسات محددة؟' },
+  { k: ['فيديو', 'مونتاج', 'مونتير', 'ريلز', 'شورتس', 'يوتيوب'], name: 'مونتاج فيديو', step: 'أرتّب المشاهد وأظبط الإيقاع والموسيقى والترجمة لو محتاج', out: 'الفيديو النهائي بالصيغة والمقاس اللي تحتاجه', ask: 'المادة الخام جاهزة ومرفوعة ولا محتاج نجيبها من مصدر تاني؟' },
+  { k: ['موشن', 'انيميشن', 'افتر', 'after'], name: 'موشن جرافيك', step: 'أعمل الستوري بورد وأظبط الحركة على الصوت أو الموسيقى', out: 'ملف موشن جرافيك نهائي مع نسخة سريعة للنشر', ask: 'المدة النهائية محددة؟ والفيديو أفقي ولا ريلز؟' },
+  { k: ['صوت', 'تعليق صوتي', 'معلق', 'فويس', 'بودكاست'], name: 'تعليق صوتي', step: 'أسجّل باللهجة المطلوبة وأعيد أي جزء فيه خطأ من غير ما تدفع تاني', out: 'تسجيل نقي بالصيغة اللي تحتاجها مع تعديلات النسخة', ask: 'النص جاهز ولا محتاج أظبطه للقراءة الصوتية؟' },
+  { k: ['مقال', 'محتوي', 'كتابة', 'سكربت', 'سيناريو'], name: 'كتابة محتوى', step: 'أبحث وأكتب مسودة أولى وأراجعها لغويًا قبل التسليم', out: 'نص أصلي مع مصادر وتعديلين مجانيين', ask: 'في نبرة أو جمهور معين تحب النص يكلّمهم؟' },
+  { k: ['ترجمة', 'مترجم', 'caption', 'subtitle'], name: 'ترجمة', step: 'أترجم وأراجع المصطلحات وأظبط التوقيت لو ترجمة فيديو', out: 'ترجمة مراجعة بشرية بصيغة SRT أو نص حسب طلبك', ask: 'الترجمة للعرض ولا للطباعة؟ ومحتاج توقيت مع الفيديو؟' },
+  { k: ['بيانات', 'داتا', 'اكسل', 'excel', 'استجابات', 'استبيان', 'سكرابينج'], name: 'بيانات', step: 'أحدد الحقول وأجمع البيانات وأراجع عيّنة عشوائية للتأكد', out: 'ملف منظم Excel/CSV جاهز للتحليل', ask: 'في شروط معينة للبيانات المقبولة عشان تتقبل منك؟' },
+  { k: ['ذكاء', 'اصطناعي', 'ai', 'gpt', 'chatgpt'], name: 'ذكاء اصطناعي', step: 'أجرّب الحل على بياناتك الحقيقية وأظبط النتيجة قبل التسليم', out: 'حل شغال مع شرح استخدامه وتعديله', ask: 'في بيانات أو نماذج جاهزة أشتغل عليها؟' },
+  { k: ['محاسب', 'محاسبي', 'فاتورة', 'فواتير', 'ميزانية', 'ميزانيه', 'قوائم ماليه', 'دفتره'], name: 'محاسبة', step: 'أراجع الأرصدة وأجهّز القوائم وأتأكد من تطابق الإجماليات', out: 'ملفات محاسبية مرتبة مع شرح مختصر لكل بند', ask: 'النظام محاسبي معين شغال عليه ولا نبدأ من ملف جديد؟' },
+  { k: ['بحث', 'اكاديمي', 'مراجعة', 'ماجستير', 'دكتوراه', 'ورقة'], name: 'مراجعة أكاديمية', step: 'أقرأ المادة كاملة وأرتّب الملاحظات على مواضعها مع التوثيق', out: 'ملاحظات محددة بالأولوية مع صياغة بديلة لكل تعديل', ask: 'في دليل تنسيق أو جامعة معينة لازم ألتزم بيها؟' },
+  { k: ['مساعد افتراضي', 'مساعد', 'اداري', 'إداري', 'virtual assistant'], name: 'متابعة إدارية', step: 'أرتّب المهام في نظام واضح وأبعت تقرير دوري', out: 'لوحة متابعة منظمة وتحديثات منتظمة', ask: 'الأدوات اللي شغال عليها إيه؟ (Sheets، Notion، Trello…)' }
+];
+
+function looseText(value) {
+  return norm(value).split(' ').map(w => w.replace(/^و(?=.{3,})/, '')).join(' ');
+}
+
+function signalsOf(item) {
+  const rawTitle = item.title || '';
+  const rawExtra = [item.description, (item.keywords || []).join(' ')].join(' ');
+  const title = norm(rawTitle) + ' ' + looseText(rawTitle);
+  const extra = norm(rawExtra) + ' ' + looseText(rawExtra);
+  const found = [];
+  SIGNALS.forEach(sig => {
+    let score = 0;
+    sig.k.forEach(k => {
+      const nk = norm(k);
+      if (!nk) return;
+      if (title.includes(nk)) score += 2;
+      else if (extra.includes(nk)) score += 1;
+    });
+    if (score > 0) found.push({ sig, score });
+  });
+  found.sort((a, b) => b.score - a.score);
+  return found.slice(0, 2).map(f => f.sig);
+}
+
+/* الكلمات الدلالية اللي العرض بيتبني عليها: كلمات الطلب نفسه */
+function keyTerms(item, limit) {
+  const own = (item.keywords || []).filter(Boolean);
+  const fromTitle = norm(item.title || '').split(' ').filter(w => w.length > 2 && !STOP.has(w));
+  const out = [];
+  const seen = new Set();
+  own.concat(fromTitle).forEach(w => {
+    const n = norm(w);
+    if (!n || seen.has(n) || STOP.has(n)) return;
+    seen.add(n);
+    out.push(w.replace(/^و(?=.{3,})/, ''));
+  });
+  return out.slice(0, limit || 6);
+}
+
+const STOP = new Set(('من في على عن الى إلى مع او أو ثم لكن ان أن إن لا ما هو هي هم كان كانت يكون هذا هذه ذلك تلك الذي التي اللي كل بعض عند بعد قبل بين حتى لنا لي له لها لهم عليه عليها فيه فيها منه منها نفس جدا ايضا أيضا كمان ممكن عايز عاوز محتاج مطلوب اريد أريد يرجى فضلك لو سمحت عشان علشان لان لأن حابب ياريت خلال حسب بدون غير سوى حول ضد نحو منذ الان الآن جديد جديدة محترف محترفة شخص خبرة ممتاز عالي جودة بشكل بأسلوب بأفضل افضل أفضل').split(' '));
+
 const isLatin = (s) => /^[A-Za-z]/.test(String(s || ''));
 
 const OPENERS = {
-  pro: (n) => n ? (isLatin(n) ? `أهلاً ${n}،` : `أهلاً أستاذ ${n}،`) : 'أهلاً،',
-  friendly: (n) => n ? `أهلاً ${n}،` : 'أهلاً،',
-  short: (n) => n ? `أهلاً ${n}،` : 'أهلاً،'
+  pro: () => 'أهلاً،',
+  friendly: () => 'أهلاً،',
+  short: () => 'أهلاً،'
 };
 
 function cleanDesc(s) {
@@ -473,32 +544,63 @@ function requirements(item, max, pasted) {
 function buildProposal(item, opts) {
   const cat = categoryOf(item);
   const catId = cat ? cat.id : '';
-  const coreCats = ['design', 'web', 'dev', 'video', 'marketing'];
-  const plan = PLANS[catId] || PLANS.general;
+  const coreCats = ['design', 'web', 'dev', 'video', 'marketing', 'content', 'audio', 'data', 'business'];
+  const plan = (PLANS[catId] || PLANS.general).slice();
   const tone = opts.tone || 'pro';
   const len = opts.len || 'm';
-  const name = firstName(item.author);
   const pasted = (opts.text || '').trim();
   const reqs = requirements(item, len === 'l' ? 4 : len === 's' ? 2 : 3, pasted);
   const links = (S.profile.links || []).filter(l => (opts.links || []).includes(l.id));
   const bio = (S.profile.bio || '').trim();
   const skills = (S.profile.skills || '').split('\n').map(s => s.trim()).filter(Boolean);
+  const signals = signalsOf(item);
+  const terms = keyTerms(item, 6);
+
+  const steps = [];
+  signals.forEach(s => { if (s.step && steps.length < 2) steps.push(s.step); });
+  const overlaps = (a, b) => {
+    const ta = new Set(norm(a).split(' ').filter(w => w.length > 3));
+    return norm(b).split(" ").filter(w => w.length > 3 && ta.has(w)).length >= 2;
+  };
+  plan.forEach(p => {
+    if (steps.length >= 3) return;
+    if (steps.some(existing => overlaps(existing, p))) return;
+    steps.push(p);
+  });
+  const outs = signals.map(s => s.out).filter(Boolean).slice(0, 4);
+  const ask = (signals[0] && signals[0].ask) || 'لو بعتلي أي تفاصيل ناقصة، أجهّزلك عرض سعر ومدة مكتوبين قبل ما نبدأ.';
+  const focus = signals.map(s => s.name).filter(Boolean);
+  const title = String(item.title || '').replace(/[.،\s]+$/, '');
 
   const lines = [];
-  lines.push(OPENERS[tone](name));
+  lines.push(OPENERS[tone]());
 
   if (tone === 'short') {
-    lines.push(`شفت طلبك بخصوص «${item.title}» وقدر أنفّذه لك.`);
-    if (reqs[0]) lines.push(`أهم نقطة عندي: ${reqs[0]}`);
-    lines.push(`خطة الشغل: ${plan[0]}، وبعدها ${plan[1]}، وفي الآخر ${plan[2]}.`);
-  } else {
-    lines.push(`قرأت طلبك بخصوص «${item.title}» وأفهم إنك محتاج شغل منفّذ بدقة ومن غير لف ودوران.`);
-    if (reqs.length) {
-      lines.push('اللي فهمته من طلبك:');
-      reqs.forEach(r => lines.push(`• ${r}`));
+    lines.push(`شفت طلبك بخصوص «${title}» وأقدر أنفّذه لك.`);
+    lines.push(`خطة الشغل: ${steps.slice(0, 2).join('، وبعدها ')}.`);
+    if (opts.price || opts.days) {
+      lines.push([opts.price ? `السعر: ${opts.price}` : '', opts.days ? `المدة: ${opts.days}` : ''].filter(Boolean).join('، ') + '.');
     }
-    lines.push('خطة التنفيذ اللي أقترحها:');
-    plan.forEach((p, i) => lines.push(`${i + 1}. ${p}`));
+    lines.push(ask);
+    return lines.join('\n');
+  }
+
+  lines.push(`قرأت طلبك بخصوص «${title}» وأقدر أنفّذه لك بالشكل اللي محتاجه.`);
+  if (focus.length) {
+    lines.push(`المطلوب واضح: ${focus.join(' + ')}.`);
+  }
+
+  if (reqs.length) {
+    lines.push('اللي فهمته من طلبك:');
+    reqs.forEach(r => lines.push(`• ${r}`));
+  }
+
+  lines.push('خطة التنفيذ اللي أقترحها:');
+  steps.forEach((p, i) => lines.push(`${i + 1}. ${p}`));
+
+  if (outs.length) {
+    lines.push('هتستلم:');
+    outs.forEach(o => lines.push(`• ${o}`));
   }
 
   if (len !== 's' && coreCats.includes(catId)) {
@@ -530,10 +632,7 @@ function buildProposal(item, opts) {
     lines.push('أنا متابع الشغل خطوة بخطوة وببعت تحديثات، وممكن نتفق على مراجعتين مجانيتين بعد التسليم للتأكد إن كل حاجة زي ما طلبت.');
   }
 
-  lines.push(tone === 'short'
-    ? 'تحب أبدأ بالعينة؟'
-    : 'لو حابب، ابعتلي التفاصيل الناقصة وأنا أجهّزلك عرض سعر ومدة مكتوبين قبل ما نبدأ.');
-
+  lines.push(ask);
   return lines.join('\n');
 }
 
@@ -552,9 +651,10 @@ function aiPrompt(item, opts) {
 الطلب:
 - العنوان: ${item.title}
 - الوصف: ${cleanDesc(opts.text || '').slice(0, 1500) || '(غير متوفر، اعتمد على العنوان)'}
+- الكلمات الدلالية المستخرجة من الطلب: ${keyTerms(item, 8).join('، ') || '(مفيش)'}
 - التصنيف: ${cat ? cat.name : 'غير محدد'}
-- صاحب الطلب: ${item.author || 'غير معروف'}
 - عدد التعليقات الحالية: ${item.comments == null ? 'غير معروف' : item.comments}
+- نشره: ${item.posted_at ? fmtDate(item.posted_at) : 'غير معروف'}
 
 بياناتي:
 - نبذة: ${S.profile.bio || ''}
@@ -638,15 +738,20 @@ function openComposer(id) {
   $('#cTitle').textContent = item.title;
   const cat = categoryOf(item);
   $('#cMeta').innerHTML = `
-    <span>${esc(item.author || '')}</span>
     ${cat ? `<span>${cat.name}</span>` : ''}
     <span>${timeAgo(item.posted_at)}</span>
     ${item.comments != null ? `<span>${item.comments} تعليق</span>` : ''}
     ${S.done[item.id] ? `<span style="color:var(--ok)">قدّمت عرض ${fmtDate(S.done[item.id])}</span>` : ''}`;
   $('#cReq').value = S.texts[item.id] || '';
   $('#cOpen').href = item.url;
-  $('#cOut').value = '';
-  $('#cStatus').textContent = '';
+  const terms = keyTerms(item, 6);
+  const kwEl = $('#cKw');
+  if (kwEl) {
+    kwEl.innerHTML = terms.length
+      ? '<span class="kwlabel">الكلمات الدلالية اللي العرض بيتبني عليها:</span> ' +
+        terms.map(t => `<span class="tag hit">${esc(t)}</span>`).join('')
+      : '';
+  }
 
   const wrap = $('#cLinks');
   wrap.innerHTML = (S.profile.links || []).map(l => `
@@ -659,6 +764,15 @@ function openComposer(id) {
   $('#composer').classList.add('open');
   $('#composer').setAttribute('aria-hidden', 'false');
   $('#scrim').hidden = false;
+  regenerate();
+}
+
+/* العرض بيتولّد تلقائيًا أول ما تفتح الطلب، ومن نص الطلب وكلماته */
+function regenerate() {
+  if (!currentItem) return;
+  const opts = composerOpts();
+  $('#cOut').value = buildProposal(currentItem, opts);
+  $('#cStatus').textContent = 'العرض ده اتولّد محليًا من عنوان الطلب وكلماته الدلالية، بدون إنترنت. عدّله براحتك قبل النسخ، أو اضغط «بالذكاء الاصطناعي» لو عندك مفتاح.';
 }
 
 function closeComposer() {
@@ -763,13 +877,20 @@ function wire() {
 
   $('#cGen').onclick = () => {
     if (!currentItem) return;
-    const opts = composerOpts();
-    S.texts[currentItem.id] = opts.text;
+    S.texts[currentItem.id] = composerOpts().text;
     save.texts();
-    const text = buildProposal(currentItem, opts);
-    $('#cOut').value = text;
-    $('#cStatus').textContent = 'اتولّد محليًا بدون إنترنت. عدّل براحتك قبل النسخ.';
+    regenerate();
   };
+
+  ['#cTone', '#cLen', '#cPrice', '#cDays'].forEach(sel => {
+    const el = $(sel);
+    if (el) el.addEventListener('change', regenerate);
+  });
+  let reqTimer = null;
+  $('#cReq').addEventListener('input', () => {
+    clearTimeout(reqTimer);
+    reqTimer = setTimeout(regenerate, 500);
+  });
 
   $('#cAi').onclick = async () => {
     if (!currentItem) return;
@@ -943,17 +1064,23 @@ function wire() {
 
 function renderSync() {
   const s = DATA.syncedAt ? fmtDate(DATA.syncedAt) : '—';
-  $('#syncInfo').textContent = `تفاصيل آخر مزامنة: ${s}`;
+  const listed = DATA.items.filter(i => i.listed !== false).length;
+  $('#syncInfo').textContent = `آخر سحب من خمسات: ${s}`;
   $('#footSync').textContent = s;
   const t = DATA.syncedAt ? new Date(DATA.syncedAt).getTime() : 0;
   const hours = t ? (Date.now() - t) / 3600000 : 999;
   const el = $('#staleNote');
-  if (hours > 12) {
+  if (hours > 36) {
+    const days = Math.floor(hours / 24);
     el.hidden = false;
-    el.textContent = `آخر مزامنة للتفاصيل كانت ${Math.floor(hours)} ساعة فاتت. أي طلب جديد مش موجود هنا: افتحه من خمسات واضغط «إضافة طلب» والصق نصه، وبعدها تقدر تكتب عليه عرض.`;
+    el.textContent = `آخر سحب من خمسات كان ${days >= 1 ? 'من ' + days + ' يوم' : Math.floor(hours) + ' ساعة'}. `
+      + 'السحب التلقائي المفروض يشتغل مرة كل يوم؛ لو الرقم ده قديم، بص على صفحة التشغيل: '
+      + 'https://github.com/mahmoud-gala-dev/khamsat-radar/actions';
   } else {
     el.hidden = true;
   }
+  const cnt = $('#listCount');
+  if (cnt && !cnt.textContent) cnt.textContent = `${listed} من ${DATA.items.length}`;
 }
 
 /* ============================================================

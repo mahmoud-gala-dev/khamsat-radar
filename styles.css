@@ -194,6 +194,9 @@ select:focus,input:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
 .eyebrow{font-size:.72rem;color:var(--brand-2);letter-spacing:.06em}
 .drawer-head h3{font-size:1.05rem;margin:2px 0 4px}
 .drawer-meta{font-size:.76rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.drawer-kw{font-size:.76rem;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.drawer-kw .kwlabel{opacity:.85}
+.drawer-kw .tag.hit{font-size:.72rem}
 .drawer-body{padding:16px 20px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
 .req-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .req-box summary{cursor:pointer;font-size:.82rem;color:var(--muted)}

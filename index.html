@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -96,10 +96,11 @@
   <footer class="foot">
     <p>
       الصفحة بتعرض عنوان كل طلب ورابطه ووقت نشره وعدد تعليقاته، من صفحة
-      <a href="https://khamsat.com/community/requests" target="_blank" rel="noopener">طلبات الخدمات غير الموجودة</a> على خمسات.
-      نص الطلب مش منشور هنا: انت اللي بتنسخه من خمسات وتلصقه، والعرض بتنسخه وتلصقه بنفسك. مفيش أي نشر أو تقديم تلقائي.
+      <a href="https://khamsat.com/community/requests" target="_blank" rel="noopener">طلبات الخدمات غير الموجودة</a> على خمسات،
+      وبتتحدّث تلقائيًا مرة واحدة في اليوم.
+      نص الطلب وأسماء أصحابه مش منشورين هنا: انت اللي بتنسخ نص الطلب من خمسات وتلصقه، والعرض بتنسخه وتلصقه بنفسك. مفيش أي نشر أو تقديم تلقائي.
     </p>
-    <p class="muted">آخر مزامنة للتفاصيل: <span id="footSync">—</span></p>
+    <p class="muted">آخر سحب من خمسات: <span id="footSync">—</span> · التحديث التلقائي مرة كل يوم</p>
   </footer>
 </main>
 
@@ -110,6 +111,7 @@
       <span class="eyebrow">عرض جاهز</span>
       <h3 id="cTitle">—</h3>
       <div class="drawer-meta" id="cMeta"></div>
+      <div class="drawer-kw" id="cKw"></div>
     </div>
     <button class="btn icon" id="cClose" title="إغلاق">
       <svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -269,7 +271,7 @@
     </div>
     <div class="modal-body">
       <p class="hint">
-        تفاصيل الطلبات بتتحدّثش تلقائيًا (خمسات بتحمي صفحات الطلبات بحماية متصفح). لو الطلب جديد ومش هنا، افتحه من خمسات والصق عنوانه ونصه.
+        الطلبات بتتحدّث تلقائيًا مرة كل يوم من صفحة خمسات العامة. لو فيه طلب لسه مش موجود هنا (أو نزل بعد آخر سحب)، ضيفه بإيدك والصق نصه عشان تكتب عليه عرض.
       </p>
       <label>العنوان <input id="addTitle" type="text" placeholder="مثال: مطلوب مصمم هوية بصرية"></label>
       <label>النص <textarea id="addDesc" rows="6" placeholder="الصق نص الطلب من صفحة خمسات…"></textarea></label>
@@ -283,6 +285,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
