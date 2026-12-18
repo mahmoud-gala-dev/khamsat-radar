@@ -1,18 +1,214 @@
 {
- "synced_at": "2026-12-17T11:07:06+00:00",
+ "synced_at": "2026-12-18T10:41:28+00:00",
  "source": "https://khamsat.com/community/requests",
  "note": "عناوين وروابط وأوقات وعدد تعليقات فقط. نصوص الطلبات وأسماء أصحابها مش منشورة هنا.",
  "schedule": "تحديث تلقائي مرة واحدة في اليوم",
- "count": 66,
+ "count": 83,
  "listed_count": 25,
- "new_this_pull": 16,
+ "new_this_pull": 17,
  "items": [
+  {
+   "id": "802490",
+   "title": "دعوة على اداة سيمرش على ايميلي",
+   "url": "https://khamsat.com/community/requests/802490-%D8%AF%D8%B9%D9%88%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D8%AF%D8%A7%D8%A9-%D8%B3%D9%8A%D9%85%D8%B1%D8%B4-%D8%B9%D9%84%D9%89-%D8%A7%D9%8A%D9%85%D9%8A%D9%84%D9%8A",
+   "posted_at": "2026-12-18T10:01:11Z",
+   "last_activity_at": "2026-12-18T10:36:09Z",
+   "keywords": [
+    "دعوة",
+    "اداة",
+    "سيمرش",
+    "ايميلي"
+   ],
+   "comments": null,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802486",
+   "title": "اريد شخص يعرف كيف يصمم فلتر سناب وباركود للكافيه",
+   "url": "https://khamsat.com/community/requests/802486-%D8%A7%D8%B1%D9%8A%D8%AF-%D8%B4%D8%AE%D8%B5-%D9%8A%D8%B9%D8%B1%D9%81-%D9%83%D9%8A%D9%81-%D9%8A%D8%B5%D9%85%D9%85-%D9%81%D9%84%D8%AA%D8%B1-%D8%B3%D9%86%D8%A7%D8%A8-%D9%88%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF-%D9%84%D9%84%D9%83%D8%A7%D9%81%D9%8A%D9%87",
+   "posted_at": "2026-12-18T06:52:09Z",
+   "last_activity_at": "2026-12-18T10:06:37Z",
+   "keywords": [
+    "شخص",
+    "يعرف",
+    "كيف",
+    "يصمم",
+    "فلتر",
+    "سناب",
+    "وباركود",
+    "للكافيه"
+   ],
+   "comments": 6,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802485",
+   "title": "أبحث عن مسوّق يوجّهني لتحقيق أول 10 مبيعات",
+   "url": "https://khamsat.com/community/requests/802485-%D8%A3%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D9%85%D8%B3%D9%88%D9%82-%D9%8A%D9%88%D8%AC%D9%87%D9%86%D9%8A-%D9%84%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D8%A3%D9%88%D9%84-10-%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA",
+   "posted_at": "2026-12-18T05:50:15Z",
+   "last_activity_at": "2026-12-18T10:12:17Z",
+   "keywords": [
+    "أبحث",
+    "مسوق",
+    "يوجهني",
+    "لتحقيق",
+    "أول",
+    "مبيعات"
+   ],
+   "comments": 6,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802484",
+   "title": "مطلوب أخصائي/ة تغذية لمهمة بسيطة جدا",
+   "url": "https://khamsat.com/community/requests/802484-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%A3%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A%D8%A9-%D8%AA%D8%BA%D8%B0%D9%8A%D8%A9-%D9%84%D9%85%D9%87%D9%85%D8%A9-%D8%A8%D8%B3%D9%8A%D8%B7%D8%A9-%D8%AC%D8%AF%D8%A7",
+   "posted_at": "2026-12-18T05:45:52Z",
+   "last_activity_at": "2026-12-18T09:08:32Z",
+   "keywords": [
+    "أخصائي",
+    "تغذية",
+    "لمهمة",
+    "بسيطة"
+   ],
+   "comments": 3,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802483",
+   "title": "مطلوب مصمم موشن جرافيك",
+   "url": "https://khamsat.com/community/requests/802483-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B5%D9%85%D9%85-%D9%85%D9%88%D8%B4%D9%86-%D8%AC%D8%B1%D8%A7%D9%81%D9%8A%D9%83",
+   "posted_at": "2026-12-18T05:45:42Z",
+   "last_activity_at": "2026-12-18T10:19:42Z",
+   "keywords": [
+    "مصمم",
+    "موشن",
+    "جرافيك"
+   ],
+   "comments": 30,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802482",
+   "title": "مطلوب خبير أتمتة Make.com لربط Gmail والذكاء الاصط",
+   "url": "https://khamsat.com/community/requests/802482-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%AE%D8%A8%D9%8A%D8%B1-%D8%A3%D8%AA%D9%85%D8%AA%D8%A9-make.com-%D9%84%D8%B1%D8%A8%D8%B7-gmail-%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7",
+   "posted_at": "2026-12-18T05:40:34Z",
+   "last_activity_at": "2026-12-18T10:11:44Z",
+   "keywords": [
+    "خبير",
+    "أتمتة",
+    "Make.com",
+    "لربط",
+    "Gmail",
+    "والذكاء",
+    "اصط"
+   ],
+   "comments": 23,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802461",
+   "title": "استقطاب عملاء مهتمين بخدمة السيو في السعودية",
+   "url": "https://khamsat.com/community/requests/802461-%D8%A7%D8%B3%D8%AA%D9%82%D8%B7%D8%A7%D8%A8-%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D9%85%D9%87%D8%AA%D9%85%D9%8A%D9%86-%D8%A8%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%B3%D9%8A%D9%88-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+   "posted_at": "2026-12-17T18:52:41Z",
+   "last_activity_at": "2026-12-18T08:48:29Z",
+   "keywords": [
+    "استقطاب",
+    "عملاء",
+    "مهتمين",
+    "بخدمة",
+    "سيو",
+    "سعودية"
+   ],
+   "comments": 8,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802453",
+   "title": "تطبيق علي سله و زد",
+   "url": "https://khamsat.com/community/requests/802453-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%B9%D9%84%D9%8A-%D8%B3%D9%84%D9%87-%D9%88-%D8%B2%D8%AF",
+   "posted_at": "2026-12-17T16:26:58Z",
+   "last_activity_at": "2026-12-18T10:02:41Z",
+   "keywords": [
+    "تطبيق",
+    "علي",
+    "سله"
+   ],
+   "comments": 7,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802449",
+   "title": "انشاء بوت أو سكريبت بوت",
+   "url": "https://khamsat.com/community/requests/802449-%D8%A7%D9%86%D8%B4%D8%A7%D8%A1-%D8%A8%D9%88%D8%AA-%D8%A3%D9%88-%D8%B3%D9%83%D8%B1%D9%8A%D8%A8%D8%AA-%D8%A8%D9%88%D8%AA",
+   "posted_at": "2026-12-17T15:26:09Z",
+   "last_activity_at": "2026-12-18T08:51:12Z",
+   "keywords": [
+    "انشاء",
+    "بوت",
+    "سكريبت"
+   ],
+   "comments": 18,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802441",
+   "title": "تفريغ ريكوردز أو اي حاجه العشر دقائق ب 5دولار",
+   "url": "https://khamsat.com/community/requests/802441-%D8%AA%D9%81%D8%B1%D9%8A%D8%BA-%D8%B1%D9%8A%D9%83%D9%88%D8%B1%D8%AF%D8%B2-%D8%A3%D9%88-%D8%A7%D9%8A-%D8%AD%D8%A7%D8%AC%D9%87-%D8%A7%D9%84%D8%B9%D8%B4%D8%B1-%D8%AF%D9%82%D8%A7%D8%A6%D9%82-%D8%A8-5%D8%AF%D9%88%D9%84%D8%A7%D8%B1",
+   "posted_at": "2026-12-17T13:09:40Z",
+   "last_activity_at": "2026-12-18T10:34:27Z",
+   "keywords": [
+    "تفريغ",
+    "ريكوردز",
+    "حاجه",
+    "عشر",
+    "دقائق",
+    "دولار"
+   ],
+   "comments": 29,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802435",
+   "title": "محتاج صفحة هبوط على سلة",
+   "url": "https://khamsat.com/community/requests/802435-%D9%85%D8%AD%D8%AA%D8%A7%D8%AC-%D8%B5%D9%81%D8%AD%D8%A9-%D9%87%D8%A8%D9%88%D8%B7-%D8%B9%D9%84%D9%89-%D8%B3%D9%84%D8%A9",
+   "posted_at": "2026-12-17T12:11:30Z",
+   "last_activity_at": "2026-12-18T10:07:22Z",
+   "keywords": [
+    "صفحة",
+    "هبوط",
+    "سلة"
+   ],
+   "comments": 54,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
   {
    "id": "802432",
    "title": "استخراج المساحات لجميع الأنشطة من منصة بلدي",
    "url": "https://khamsat.com/community/requests/802432-%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A7%D8%AA-%D9%84%D8%AC%D9%85%D9%8A%D8%B9-%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9-%D9%85%D9%86-%D9%85%D9%86%D8%B5%D8%A9-%D8%A8%D9%84%D8%AF%D9%8A",
    "posted_at": "2026-12-17T11:02:57Z",
-   "last_activity_at": "2026-12-17T11:06:46Z",
+   "last_activity_at": "2026-12-18T08:45:02Z",
    "keywords": [
     "استخراج",
     "مساحات",
@@ -21,9 +217,9 @@
     "منصة",
     "بلدي"
    ],
-   "comments": 4,
+   "comments": 35,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
-   "last_seen_at": "2026-12-17T11:07:06+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
    "listed": true
   },
   {
@@ -31,16 +227,16 @@
    "title": "ادارة محتوى بذكاء الاصطناعي",
    "url": "https://khamsat.com/community/requests/802430-%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9-%D9%85%D8%AD%D8%AA%D9%88%D9%89-%D8%A8%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
    "posted_at": "2026-12-17T09:45:58Z",
-   "last_activity_at": "2026-12-17T11:01:00Z",
+   "last_activity_at": "2026-12-18T09:08:37Z",
    "keywords": [
     "ادارة",
     "محتوى",
     "بذكاء",
     "اصطناعي"
    ],
-   "comments": 22,
+   "comments": 35,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
-   "last_seen_at": "2026-12-17T11:07:06+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
    "listed": true
   },
   {
@@ -58,7 +254,7 @@
    "comments": 7,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802426",
@@ -76,23 +272,23 @@
    "comments": 55,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802422",
    "title": "دمج صور بل ذكاء اصطناعي",
    "url": "https://khamsat.com/community/requests/802422-%D8%AF%D9%85%D8%AC-%D8%B5%D9%88%D8%B1-%D8%A8%D9%84-%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
    "posted_at": "2026-12-17T04:15:19Z",
-   "last_activity_at": "2026-12-17T10:42:14Z",
+   "last_activity_at": "2026-12-18T09:38:46Z",
    "keywords": [
     "دمج",
     "صور",
     "ذكاء",
     "اصطناعي"
    ],
-   "comments": 32,
+   "comments": 50,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
-   "last_seen_at": "2026-12-17T11:07:06+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
    "listed": true
   },
   {
@@ -109,14 +305,14 @@
    "comments": 16,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802416",
    "title": "تنزيل مقطع يوميا بحساب السوشل ميديا",
    "url": "https://khamsat.com/community/requests/802416-%D8%AA%D9%86%D8%B2%D9%8A%D9%84-%D9%85%D9%82%D8%B7%D8%B9-%D9%8A%D9%88%D9%85%D9%8A%D8%A7-%D8%A8%D8%AD%D8%B3%D8%A7%D8%A8-%D8%A7%D9%84%D8%B3%D9%88%D8%B4%D9%84-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7",
    "posted_at": "2026-12-16T20:04:15Z",
-   "last_activity_at": "2026-12-17T10:58:48Z",
+   "last_activity_at": "2026-12-18T08:44:17Z",
    "keywords": [
     "تنزيل",
     "مقطع",
@@ -125,9 +321,9 @@
     "سوشل",
     "ميديا"
    ],
-   "comments": 51,
+   "comments": 56,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
-   "last_seen_at": "2026-12-17T11:07:06+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
    "listed": true
   },
   {
@@ -135,14 +331,30 @@
    "title": "مطلوب محامي شركات",
    "url": "https://khamsat.com/community/requests/802402-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%AD%D8%A7%D9%85%D9%8A-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA",
    "posted_at": "2026-12-16T15:31:36Z",
-   "last_activity_at": "2026-12-17T10:04:02Z",
+   "last_activity_at": "2026-12-18T08:11:46Z",
    "keywords": [
     "محامي",
     "شركات"
    ],
-   "comments": 6,
+   "comments": 9,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
-   "last_seen_at": "2026-12-17T11:07:06+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802387",
+   "title": "مطلوب مصمم UI/UX عربي محترف",
+   "url": "https://khamsat.com/community/requests/802387-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B5%D9%85%D9%85-uiux-%D8%B9%D8%B1%D8%A8%D9%8A-%D9%85%D8%AD%D8%AA%D8%B1%D9%81",
+   "posted_at": "2026-12-16T11:54:05Z",
+   "last_activity_at": "2026-12-18T08:44:22Z",
+   "keywords": [
+    "مصمم",
+    "عربي",
+    "محترف"
+   ],
+   "comments": 36,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
    "listed": true
   },
   {
@@ -159,7 +371,7 @@
    "comments": 38,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802384",
@@ -196,7 +408,7 @@
    "comments": 70,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802375",
@@ -228,7 +440,7 @@
    "comments": 19,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802372",
@@ -247,7 +459,7 @@
    "comments": 20,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802371",
@@ -286,7 +498,7 @@
    "comments": 31,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802362",
@@ -362,7 +574,7 @@
    "comments": 47,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802351",
@@ -380,7 +592,7 @@
    "comments": 19,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802332",
@@ -398,24 +610,41 @@
    "comments": 46,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802329",
    "title": "نظام إدارة المخزون والمبيعات",
    "url": "https://khamsat.com/community/requests/802329-%D9%86%D8%B8%D8%A7%D9%85-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86-%D9%88%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA",
    "posted_at": "2026-12-14T21:22:44Z",
-   "last_activity_at": "2026-12-16T10:44:18Z",
+   "last_activity_at": "2026-12-18T09:53:09Z",
    "keywords": [
     "نظام",
     "إدارة",
     "مخزون",
     "والمبيعات"
    ],
-   "comments": 102,
+   "comments": 143,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
-   "last_seen_at": "2026-12-16T11:01:00+00:00",
-   "listed": false
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
+   "id": "802324",
+   "title": "تصميم وتنسيق رواية بكانفا",
+   "url": "https://khamsat.com/community/requests/802324-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D8%AA%D9%86%D8%B3%D9%8A%D9%82-%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%A8%D9%83%D8%A7%D9%86%D9%81%D8%A7",
+   "posted_at": "2026-12-14T19:17:44Z",
+   "last_activity_at": "2026-12-18T09:52:08Z",
+   "keywords": [
+    "تصميم",
+    "وتنسيق",
+    "رواية",
+    "بكانفا"
+   ],
+   "comments": 62,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
   },
   {
    "id": "802315",
@@ -450,7 +679,7 @@
    "comments": 80,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802293",
@@ -498,6 +727,25 @@
    "comments": 87,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
+   "listed": false
+  },
+  {
+   "id": "802277",
+   "title": "مطلوب تصميم وكتابة سيرة ذاتية CV احترافية ATS",
+   "url": "https://khamsat.com/community/requests/802277-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%B3%D9%8A%D8%B1%D8%A9-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9-cv-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-ats",
+   "posted_at": "2026-12-13T21:00:42Z",
+   "last_activity_at": "2026-12-18T09:55:54Z",
+   "keywords": [
+    "تصميم",
+    "وكتابة",
+    "سيرة",
+    "ذاتية",
+    "احترافية",
+    "ATS"
+   ],
+   "comments": 109,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
    "listed": true
   },
   {
@@ -552,7 +800,7 @@
    "comments": 69,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802262",
@@ -569,7 +817,7 @@
    "comments": 111,
    "first_seen_at": "2026-12-16T10:54:30+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802255",
@@ -588,7 +836,7 @@
    "comments": 26,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "802236",
@@ -605,6 +853,23 @@
    "first_seen_at": "2026-12-16T10:54:30+00:00",
    "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": false
+  },
+  {
+   "id": "802230",
+   "title": "اريد خدمة سكرابينج باستخدام payton",
+   "url": "https://khamsat.com/community/requests/802230-%D8%A7%D8%B1%D9%8A%D8%AF-%D8%AE%D8%AF%D9%85%D8%A9-%D8%B3%D9%83%D8%B1%D8%A7%D8%A8%D9%8A%D9%86%D8%AC-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-payton",
+   "posted_at": "2026-12-13T03:03:12Z",
+   "last_activity_at": "2026-12-18T10:32:18Z",
+   "keywords": [
+    "خدمة",
+    "سكرابينج",
+    "باستخدام",
+    "payton"
+   ],
+   "comments": 46,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
   },
   {
    "id": "802152",
@@ -626,6 +891,25 @@
    "first_seen_at": "2026-12-16T10:54:30+00:00",
    "last_seen_at": "2026-12-16T11:01:00+00:00",
    "listed": false
+  },
+  {
+   "id": "802150",
+   "title": "كتابه واعاده صياغه بحث لغه عربية",
+   "url": "https://khamsat.com/community/requests/802150-%D9%83%D8%AA%D8%A7%D8%A8%D9%87-%D9%88%D8%A7%D8%B9%D8%A7%D8%AF%D9%87-%D8%B5%D9%8A%D8%A7%D8%BA%D9%87-%D8%A8%D8%AD%D8%AB-%D9%84%D8%BA%D9%87-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+   "posted_at": "2026-12-11T17:41:17Z",
+   "last_activity_at": "2026-12-18T10:40:13Z",
+   "keywords": [
+    "كتابه",
+    "واعاده",
+    "صياغه",
+    "بحث",
+    "لغه",
+    "عربية"
+   ],
+   "comments": 85,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
   },
   {
    "id": "802144",
@@ -828,6 +1112,25 @@
    "listed": false
   },
   {
+   "id": "802077",
+   "title": "مطلوب مصمم فيديوهات AI بجودة عالية ودقة متناهية في",
+   "url": "https://khamsat.com/community/requests/802077-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B5%D9%85%D9%85-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-ai-%D8%A8%D8%AC%D9%88%D8%AF%D8%A9-%D8%B9%D8%A7%D9%84%D9%8A%D8%A9-%D9%88%D8%AF%D9%82%D8%A9-%D9%85%D8%AA%D9%86%D8%A7%D9%87%D9%8A%D8%A9-%D9%81%D9%8A",
+   "posted_at": "2026-12-10T10:28:34Z",
+   "last_activity_at": "2026-12-18T09:00:14Z",
+   "keywords": [
+    "مصمم",
+    "فيديوهات",
+    "بجودة",
+    "عالية",
+    "ودقة",
+    "متناهية"
+   ],
+   "comments": 58,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00",
+   "listed": true
+  },
+  {
    "id": "802065",
    "title": "مطلوب مونتير فيديوهات Reels للتعاون الشهري",
    "url": "https://khamsat.com/community/requests/802065-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D9%88%D9%86%D8%AA%D9%8A%D8%B1-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-reels-%D9%84%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A",
@@ -841,7 +1144,7 @@
     "شهري"
    ],
    "comments": 91,
-   "listed": true,
+   "listed": false,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00"
   },
@@ -850,15 +1153,15 @@
    "title": "خبير محاسبي",
    "url": "https://khamsat.com/community/requests/802056-%D8%AE%D8%A8%D9%8A%D8%B1-%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D9%8A",
    "posted_at": "2026-12-09T21:01:45Z",
-   "last_activity_at": "2026-12-17T09:15:07Z",
+   "last_activity_at": "2026-12-18T08:38:09Z",
    "keywords": [
     "خبير",
     "محاسبي"
    ],
-   "comments": 42,
+   "comments": 45,
    "listed": true,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
-   "last_seen_at": "2026-12-17T11:07:06+00:00"
+   "last_seen_at": "2026-12-18T10:41:28+00:00"
   },
   {
    "id": "802053",
@@ -906,7 +1209,7 @@
     "بعدل"
    ],
    "comments": 68,
-   "listed": true,
+   "listed": false,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00"
   },
@@ -1023,19 +1326,19 @@
    "id": "801870",
    "title": "مطلوب مونتير AI لمقاطع تيك توك وريلز",
    "url": "https://khamsat.com/community/requests/801870-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D9%88%D9%86%D8%AA%D9%8A%D8%B1-ai-%D9%84%D9%85%D9%82%D8%A7%D8%B7%D8%B9-%D8%AA%D9%8A%D9%83-%D8%AA%D9%88%D9%83-%D9%88%D8%B1%D9%8A%D9%84%D8%B2",
-   "posted_at": "2026-12-06T07:42:40+00:00",
-   "last_activity_at": "2026-12-11T00:56:10+00:00",
+   "posted_at": "2026-12-06T07:42:40Z",
+   "last_activity_at": "2026-12-18T09:55:14Z",
    "keywords": [
-    "مطلوب",
     "مونتير",
-    "AI",
     "لمقاطع",
     "تيك",
     "توك",
     "وريلز"
    ],
-   "comments": 58,
-   "listed": false
+   "comments": 63,
+   "listed": true,
+   "first_seen_at": "2026-12-18T10:41:28+00:00",
+   "last_seen_at": "2026-12-18T10:41:28+00:00"
   },
   {
    "id": "801854",
@@ -1105,7 +1408,7 @@
    "comments": 59,
    "first_seen_at": "2026-12-17T11:07:06+00:00",
    "last_seen_at": "2026-12-17T11:07:06+00:00",
-   "listed": true
+   "listed": false
   },
   {
    "id": "801675",
