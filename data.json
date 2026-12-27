@@ -1,11 +1,11 @@
 {
- "synced_at": "2026-12-27T18:24:22+00:00",
+ "synced_at": "2026-12-27T18:26:16+00:00",
  "source": "https://khamsat.com/community/requests",
  "note": "عناوين وروابط وأوقات وتصنيف وعدد عروض فقط. نصوص الطلبات وأسماء أصحابها مش منشورة هنا.",
  "schedule": "تحديث تلقائي مرة واحدة في اليوم",
  "count": 155,
  "listed_count": 20,
- "new_this_pull": 20,
+ "new_this_pull": 0,
  "items": [
   {
    "id": "612858",
@@ -24,7 +24,7 @@
    "cat_slug": "programming",
    "cat_name": "برمجة وتطوير",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -48,7 +48,7 @@
    "cat_slug": "ai-machine-learning",
    "cat_name": "ذكاء اصطناعي وتعلم الآلة",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -68,7 +68,7 @@
    "cat_slug": "business",
    "cat_name": "أعمال",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -82,12 +82,12 @@
     "بالذكاء",
     "اصطناعي"
    ],
-   "comments": 13,
-   "proposals": 13,
+   "comments": 14,
+   "proposals": 14,
    "cat_slug": "video-design",
    "cat_name": "فيديو وأنيميشن",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -109,7 +109,7 @@
    "cat_slug": "marketing",
    "cat_name": "تسويق رقمي",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -132,7 +132,7 @@
    "cat_slug": "programming",
    "cat_name": "برمجة وتطوير",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -153,7 +153,7 @@
    "cat_slug": "designing",
    "cat_name": "تصميم",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -171,7 +171,7 @@
    "cat_slug": "programming",
    "cat_name": "برمجة وتطوير",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -195,7 +195,7 @@
    "cat_slug": "writing",
    "cat_name": "كتابة وترجمة",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -215,7 +215,7 @@
    "cat_slug": "marketing",
    "cat_name": "تسويق رقمي",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -229,12 +229,12 @@
     "فيديو",
     "دعايه"
    ],
-   "comments": 20,
-   "proposals": 20,
+   "comments": 21,
+   "proposals": 21,
    "cat_slug": "video-design",
    "cat_name": "فيديو وأنيميشن",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -253,7 +253,7 @@
    "cat_slug": "designing",
    "cat_name": "تصميم",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -275,7 +275,7 @@
    "cat_slug": "writing",
    "cat_name": "كتابة وترجمة",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -299,7 +299,7 @@
    "cat_slug": "programming",
    "cat_name": "برمجة وتطوير",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -319,7 +319,7 @@
    "cat_slug": "programming",
    "cat_name": "برمجة وتطوير",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -339,7 +339,7 @@
    "cat_slug": "programming",
    "cat_name": "برمجة وتطوير",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -363,7 +363,7 @@
    "cat_slug": "designing",
    "cat_name": "تصميم",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -381,7 +381,7 @@
    "cat_slug": "programming",
    "cat_name": "برمجة وتطوير",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -399,7 +399,7 @@
    "cat_slug": "marketing",
    "cat_name": "تسويق رقمي",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
@@ -421,7 +421,7 @@
    "cat_slug": "marketing",
    "cat_name": "تسويق رقمي",
    "first_seen_at": "2026-12-27T18:24:22+00:00",
-   "last_seen_at": "2026-12-27T18:24:22+00:00",
+   "last_seen_at": "2026-12-27T18:26:16+00:00",
    "listed": true
   },
   {
