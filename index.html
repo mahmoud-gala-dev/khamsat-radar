@@ -61,8 +61,8 @@
     <select id="sort" title="الترتيب">
       <option value="new">الأحدث أولًا</option>
       <option value="old">الأقدم أولًا</option>
-      <option value="lowcomp">أقل تفاعلًا (تعليقات أقل)</option>
-      <option value="hot">الأكثر تفاعلًا</option>
+      <option value="lowcomp">أقل عروضًا (منافسة أقل)</option>
+      <option value="hot">الأكثر عروضًا</option>
     </select>
     <select id="cat" title="التصنيف"></select>
     <label class="switch">
@@ -90,12 +90,13 @@
 
   <section class="empty" id="empty" hidden>
     <p>مفيش طلبات مطابقة للفلتر الحالي.</p>
+    <p class="muted">لو كاتب أكتر من كلمة، البحث بيدوّر على الطلبات اللي فيها الكلمات كلها مع بعض.</p>
     <button class="btn ghost" onclick="document.getElementById('search').value='';document.getElementById('onlyMatch').checked=false;document.getElementById('onlySaved').checked=false;document.getElementById('cat').value='';window.KR.render()">امسح الفلاتر</button>
   </section>
 
   <footer class="foot">
     <p>
-      الصفحة بتعرض عنوان كل طلب ورابطه ووقت نشره وعدد تعليقاته، من صفحة
+      الصفحة بتعرض عنوان كل طلب ورابطه ووقت نشره وتصنيفه وعدد العروض المقدَّمة عليه، من صفحة
       <a href="https://khamsat.com/community/requests" target="_blank" rel="noopener">طلبات الخدمات غير الموجودة</a> على خمسات،
       وبتتحدّث تلقائيًا مرة واحدة في اليوم.
       نص الطلب وأسماء أصحابه مش منشورين هنا: انت اللي بتنسخ نص الطلب من خمسات وتلصقه، والعرض بتنسخه وتلصقه بنفسك. مفيش أي نشر أو تقديم تلقائي.

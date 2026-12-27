@@ -115,22 +115,51 @@ def keywords_of(title: str, limit: int = 8):
     return out
 
 
+AR_COUNT_WORDS = {"عرض واحد": 1, "عرضين": 2, "عرضان": 2, "ثلاثة عروض": 3, "أربعة عروض": 4}
+
+
+def proposals_of(block: str):
+    """عدد العروض المقدّمة على الطلب زي ما خمسات بتعرضه.
+
+    خمسات بتكتب الرقم في <b class="num">4</b> عروض، ولو الرقم 1 أو 2 بتكتبه
+    بالحروف (عرض واحد / عرضان) من غير رقم.
+    """
+    m = re.search(r'<b class="num">(\d+)</b>\s*عروض', block)
+    if m:
+        return int(m.group(1))
+    for word, value in AR_COUNT_WORDS.items():
+        if word in block:
+            return value
+    m = re.search(r'<b class="num">(\d+)</b>', block)
+    if m:
+        return int(m.group(1))
+    return None
+
+
 def parse(html: str):
-    """ترجع (items, complete). complete=False لو الصفحة مش شكل قائمة الطلبات."""
+    """ترجع (items, complete). complete=False لو الصفحة مش شكل قائمة الطلبات.
+
+    شكل الصفحة بيتغيّر من وقت للتاني: الـ id كان topic- وبقى request-، والتاريخ
+    بقى <time> واحد بدل اتنين، والتصنيف بقى في رابط /requests?category=.
+    عشان كده الـ regex مرن، والتصنيف بناخده من خمسات نفسها مش بنخمّنه.
+    """
     blocks = re.split(r'<li class="row-item"', html)[1:]
     items = []
     for block in blocks:
         block = block.split("</li>", 1)[0]
-        m_id = re.search(r'id="topic-(\d+)"', block)
+        m_id = re.search(r'id="(?:topic|request)-(\d+)"', block)
         m_title = re.search(
-            r'topic-title"><a href="([^"]+)"[^>]*>(.*?)</a></h3>', block, re.S
+            r'topic-title"[^>]*>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', block, re.S
         )
         if not (m_id and m_title):
             continue
         href = unescape(m_title.group(1))
         title = clean_text(re.sub(r"<[^>]+>", " ", m_title.group(2)))
         times = re.findall(r'<time datetime="([^"]+)"', block)
-        m_num = re.search(r'<b class="num">(\d+)</b>', block)
+        m_cat = re.search(
+            r'href="/requests\?category=([a-z0-9-]+)"[^>]*>\s*([^<]+?)\s*</a>', block
+        )
+        count = proposals_of(block)
         item = {
             "id": m_id.group(1),
             "title": title,
@@ -138,7 +167,10 @@ def parse(html: str):
             "posted_at": times[0] if times else None,
             "last_activity_at": times[1] if len(times) > 1 else (times[0] if times else None),
             "keywords": keywords_of(title),
-            "comments": int(m_num.group(1)) if m_num else None,
+            "comments": count,
+            "proposals": count,
+            "cat_slug": m_cat.group(1) if m_cat else None,
+            "cat_name": clean_text(m_cat.group(2)) if m_cat else None,
         }
         items.append(item)
     return items, len(items) >= 5
@@ -243,11 +275,15 @@ def main():
     fresh, complete = parse(html)
     if not complete:
         m_title = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
+        topic_ids = html.count('id="topic-')
+        request_ids = html.count('id="request-')
+        page_title = m_title.group(1).strip()[:80] if m_title else ""
         print(
             "الصفحة رجعت بشكل مش متوقع (حماية أو تغيير في الصفحة). "
             "مفيش كتابة، وآخر نسخة شغالة زي ما هي.\n"
             f"status={status} type={ctype} len={len(html)} "
-            f"row_item={'row-item' in html} title={(m_title.group(1).strip()[:80] if m_title else '')!r}",
+            f"row_item={'row-item' in html} parsed={len(fresh)} "
+            f"id_topic={topic_ids} id_request={request_ids} title={page_title!r}",
             file=sys.stderr,
         )
         return 2
@@ -256,7 +292,7 @@ def main():
     items, added, listed = merge(previous, fresh, now_dt)
 
     note = (
-        "عناوين وروابط وأوقات وعدد تعليقات فقط. نصوص الطلبات وأسماء أصحابها "
+        "عناوين وروابط وأوقات وتصنيف وعدد عروض فقط. نصوص الطلبات وأسماء أصحابها "
         "مش منشورة هنا."
     )
     data = {
@@ -282,6 +318,9 @@ def main():
                 "posted_at": it.get("posted_at"),
                 "last_activity_at": it.get("last_activity_at"),
                 "comments": it.get("comments"),
+                "proposals": it.get("proposals", it.get("comments")),
+                "cat_slug": it.get("cat_slug"),
+                "cat_name": it.get("cat_name"),
                 "listed": it.get("listed", False),
             }
             for it in items

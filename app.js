@@ -180,6 +180,11 @@ function textOf(item) {
   return norm([item.title, item.description, (item.keywords || []).join(' ')].join(' '));
 }
 
+function proposalCount(item) {
+  const n = item.proposals != null ? item.proposals : item.comments;
+  return n == null ? null : Number(n);
+}
+
 function matchedKeywords(item) {
   const t = textOf(item);
   return S.keywords.filter(k => {
@@ -188,7 +193,19 @@ function matchedKeywords(item) {
   });
 }
 
+/* خمسات بتبعت تصنيف كل طلب جاهز في الصفحة، فبناخد تصنيفها هو الأول
+   وتخمين الكلمات بيفضل للطلبات القديمة اللي اتسحبت قبل كده. */
+const CAT_SLUG_TO_PLAN = {
+  programming: 'dev', designing: 'design', 'video-design': 'video',
+  marketing: 'marketing', writing: 'content', business: 'business',
+  'ai-machine-learning': 'dev', 'data-entry': 'data', translation: 'content',
+  audio: 'audio', 'video-audio': 'audio'
+};
+
 function categoryOf(item) {
+  if (item.cat_slug) {
+    return { id: CAT_SLUG_TO_PLAN[item.cat_slug] || '', name: item.cat_name || item.cat_slug, slug: item.cat_slug };
+  }
   const tTitle = norm(item.title || '');
   const tBody = norm([item.description, (item.keywords || []).join(' ')].join(' '));
   let best = null, bestScore = 0;
@@ -221,13 +238,17 @@ function visibleItems() {
       return words.every(w => t.includes(w));
     });
   }
-  if (F.cat) list = list.filter(it => { const c = categoryOf(it); return c && c.id === F.cat; });
+  if (F.cat) list = list.filter(it => {
+    if (it.cat_slug) return it.cat_slug === F.cat;
+    const c = categoryOf(it);
+    return c && (c.id === F.cat || c.slug === F.cat);
+  });
   if (F.onlyMatch) list = list.filter(it => matchedKeywords(it).length > 0);
   if (F.onlySaved) list = list.filter(it => S.bookmarks.includes(it.id));
   if (F.kw) list = list.filter(it => matchedKeywords(it).some(k => norm(k) === norm(F.kw)));
 
   const t = (it) => new Date(it.posted_at || 0).getTime();
-  const cm = (it) => (it.comments == null ? 9999 : it.comments);
+  const cm = (it) => { const n = proposalCount(it); return n == null ? 9999 : n; };
   if (F.sort === 'new') list.sort((a, b) => t(b) - t(a));
   if (F.sort === 'old') list.sort((a, b) => t(a) - t(b));
   if (F.sort === 'lowcomp') list.sort((a, b) => cm(a) - cm(b) || t(b) - t(a));
@@ -240,15 +261,15 @@ function renderStats() {
   const dayAgo = Date.now() - 86400000;
   const fresh = all.filter(i => new Date(i.posted_at || 0).getTime() > dayAgo).length;
   const matched = all.filter(i => matchedKeywords(i).length > 0).length;
-  const lowComp = all.filter(i => i.comments != null && i.comments <= 15).length;
+  const lowComp = all.filter(i => { const n = proposalCount(i); return n != null && n <= 15; }).length;
   const doneCount = Object.keys(S.done).length;
   const listedCount = all.filter(i => i.listed !== false).length;
   $('#stats').innerHTML = `
     <div class="stat"><b>${all.length}</b><span>طلب في الأرشيف</span></div>
-    <div class="stat"><b>${listedCount}</b><span>لسه في قايمة خمسات</span></div>
+    <div class="stat"><b>${listedCount}</b><span>ظهر في آخر سحب</span></div>
     <div class="stat hot"><b>${fresh}</b><span>جديد آخر ٢٤ ساعة</span></div>
     <div class="stat good"><b>${matched}</b><span>مطابق لكلماتك</span></div>
-    <div class="stat"><b>${lowComp}</b><span>تفاعل قليل (١٥ تعليق أو أقل)</span></div>
+    <div class="stat"><b>${lowComp}</b><span>عروض قليلة (١٥ عرض أو أقل)</span></div>
     <div class="stat"><b>${doneCount}</b><span>قدّمت فيها عرض</span></div>`;
 }
 
@@ -274,8 +295,19 @@ function renderKwBar() {
 
 function renderCatSelect() {
   const sel = $('#cat');
-  sel.innerHTML = `<option value="">كل التصنيفات</option>` +
-    CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  if (!sel) return;
+  const counts = {};
+  const names = {};
+  DATA.items.forEach(it => {
+    if (!it.cat_slug) return;
+    counts[it.cat_slug] = (counts[it.cat_slug] || 0) + 1;
+    if (!names[it.cat_slug]) names[it.cat_slug] = it.cat_name || it.cat_slug;
+  });
+  const slugs = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  const opts = slugs.length
+    ? slugs.map(s => `<option value="${esc(s)}">${esc(names[s])} (${counts[s]})</option>`)
+    : CATEGORIES.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`);
+  sel.innerHTML = `<option value="">كل التصنيفات</option>` + opts.join('');
   sel.value = F.cat;
 }
 
@@ -284,11 +316,12 @@ function cardHtml(it) {
   const cat = categoryOf(it);
   const saved = S.bookmarks.includes(it.id);
   const done = S.done[it.id];
-  const compTag = it.comments == null
-    ? `<span class="tag">التعليقات غير معروفة</span>`
-    : (it.comments <= 15
-      ? `<span class="tag low">${it.comments} تعليق</span>`
-      : `<span class="tag comp">${it.comments} تعليق</span>`);
+  const offers = proposalCount(it);
+  const compTag = offers == null
+    ? `<span class="tag">عدد العروض غير معروف</span>`
+    : (offers <= 15
+      ? `<span class="tag low">${offers} عرض</span>`
+      : `<span class="tag comp">${offers} عرض</span>`);
   const hasText = !!(S.texts[it.id] || '').trim();
   const img = S.images[it.id];
   const initial = (cat ? cat.name : it.title || '؟').trim().charAt(0);
@@ -307,7 +340,7 @@ function cardHtml(it) {
       ${cat ? `<span class="tag">${cat.name}</span>` : ''}
       ${hits.slice(0, 4).map(k => `<span class="tag hit">${esc(k)}</span>`).join('')}
       ${compTag}
-      ${it.listed === false ? `<span class="tag">خرج من القايمة</span>` : ''}
+      ${it.listed === false ? `<span class="tag">مش في آخر سحب</span>` : ''}
       ${hasText ? `<span class="tag low">فيه نص محفوظ</span>` : ''}
       ${done ? `<span class="tag low">قدّمت عرض</span>` : ''}
     </div>
@@ -388,6 +421,7 @@ function pickImage(id) {
 }
 
 function render() {
+  renderCatSelect();
   renderStats();
   renderKwBar();
   const list = visibleItems();
@@ -653,7 +687,7 @@ function aiPrompt(item, opts) {
 - الوصف: ${cleanDesc(opts.text || '').slice(0, 1500) || '(غير متوفر، اعتمد على العنوان)'}
 - الكلمات الدلالية المستخرجة من الطلب: ${keyTerms(item, 8).join('، ') || '(مفيش)'}
 - التصنيف: ${cat ? cat.name : 'غير محدد'}
-- عدد التعليقات الحالية: ${item.comments == null ? 'غير معروف' : item.comments}
+- عدد العروض الحالية: ${proposalCount(item) == null ? 'غير معروف' : proposalCount(item)}
 - نشره: ${item.posted_at ? fmtDate(item.posted_at) : 'غير معروف'}
 
 بياناتي:
@@ -740,7 +774,7 @@ function openComposer(id) {
   $('#cMeta').innerHTML = `
     ${cat ? `<span>${cat.name}</span>` : ''}
     <span>${timeAgo(item.posted_at)}</span>
-    ${item.comments != null ? `<span>${item.comments} تعليق</span>` : ''}
+    ${proposalCount(item) != null ? `<span>${proposalCount(item)} عرض</span>` : ''}
     ${S.done[item.id] ? `<span style="color:var(--ok)">قدّمت عرض ${fmtDate(S.done[item.id])}</span>` : ''}`;
   $('#cReq').value = S.texts[item.id] || '';
   $('#cOpen').href = item.url;
@@ -1029,7 +1063,7 @@ function wire() {
 
   $('#resetState').onclick = () => {
     if (!confirm('هيتشال كل حاجة محفوظة في المتصفح: الكلمات، الملف، المفتاح، المحفوظات. متأكد؟')) return;
-    ['kr_keywords', 'kr_profile', 'kr_ai', 'kr_ui', 'kr_bookmarks', 'kr_done', 'kr_manual', 'kr_texts', 'kr_images'].forEach(LS.del);
+    ['kr_keywords', 'kr_profile', 'kr_ai', 'kr_ui', 'kr_bookmarks', 'kr_done', 'kr_manual', 'kr_texts', 'kr_images', 'kr_ai_persist', 'kr_ai_key', 'kr_ai_key_session'].forEach(LS.del);
     location.reload();
   };
 

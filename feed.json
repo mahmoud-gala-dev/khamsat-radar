@@ -1,8 +1,248 @@
 {
- "generated_at": "2026-12-22T11:51:13+00:00",
+ "generated_at": "2026-12-27T18:24:22+00:00",
  "source": "https://khamsat.com/community/requests",
- "count": 135,
+ "count": 155,
  "items": [
+  {
+   "id": "612858",
+   "title": "تطوير مؤشر تداول احترافي",
+   "url": "https://khamsat.com/requests/612858-%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D9%85%D8%A4%D8%B4%D8%B1-%D8%AA%D8%AF%D8%A7%D9%88%D9%84-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A",
+   "posted_at": "2026-12-27T17:56:56Z",
+   "last_activity_at": "2026-12-27T17:56:56Z",
+   "comments": 4,
+   "proposals": 4,
+   "cat_slug": "programming",
+   "cat_name": "برمجة وتطوير",
+   "listed": true
+  },
+  {
+   "id": "612855",
+   "title": "احتاج احد يعلمني ويجهز جهازي لادارة محتوى بالذكاء الاصطناعي",
+   "url": "https://khamsat.com/requests/612855-%D8%A7%D8%AD%D8%AA%D8%A7%D8%AC-%D8%A7%D8%AD%D8%AF-%D9%8A%D8%B9%D9%84%D9%85%D9%86%D9%8A-%D9%88%D9%8A%D8%AC%D9%87%D8%B2-%D8%AC%D9%87%D8%A7%D8%B2%D9%8A-%D9%84%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9-%D9%85%D8%AD%D8%AA%D9%88%D9%89-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "posted_at": "2026-12-27T16:31:37Z",
+   "last_activity_at": "2026-12-27T16:31:37Z",
+   "comments": 2,
+   "proposals": 2,
+   "cat_slug": "ai-machine-learning",
+   "cat_name": "ذكاء اصطناعي وتعلم الآلة",
+   "listed": true
+  },
+  {
+   "id": "612853",
+   "title": "مدير مشروع عن بعد ( اون لاين )",
+   "url": "https://khamsat.com/requests/612853-%D9%85%D8%AF%D9%8A%D8%B1-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%B9%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%88%D9%86-%D9%84%D8%A7%D9%8A%D9%86",
+   "posted_at": "2026-12-27T14:52:48Z",
+   "last_activity_at": "2026-12-27T14:52:48Z",
+   "comments": 2,
+   "proposals": 2,
+   "cat_slug": "business",
+   "cat_name": "أعمال",
+   "listed": true
+  },
+  {
+   "id": "612849",
+   "title": "مونتاج بالذكاء الاصطناعي",
+   "url": "https://khamsat.com/requests/612849-%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "posted_at": "2026-12-27T14:11:21Z",
+   "last_activity_at": "2026-12-27T14:11:21Z",
+   "comments": 13,
+   "proposals": 13,
+   "cat_slug": "video-design",
+   "cat_name": "فيديو وأنيميشن",
+   "listed": true
+  },
+  {
+   "id": "612848",
+   "title": "محتاج مسوق بالعمولة لعملاء لميديا ايجنسي في الخليج",
+   "url": "https://khamsat.com/requests/612848-%D9%85%D8%AD%D8%AA%D8%A7%D8%AC-%D9%85%D8%B3%D9%88%D9%82-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A9-%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D9%84%D9%85%D9%8A%D8%AF%D9%8A%D8%A7-%D8%A7%D9%8A%D8%AC%D9%86%D8%B3%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC",
+   "posted_at": "2026-12-27T13:56:45Z",
+   "last_activity_at": "2026-12-27T13:56:45Z",
+   "comments": 1,
+   "proposals": 1,
+   "cat_slug": "marketing",
+   "cat_name": "تسويق رقمي",
+   "listed": true
+  },
+  {
+   "id": "612846",
+   "title": "أحتاج خبير stripe connect لمهمة اختبار صغيرة",
+   "url": "https://khamsat.com/requests/612846-%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC-%D8%AE%D8%A8%D9%8A%D8%B1-stripe-connect-%D9%84%D9%85%D9%87%D9%85%D8%A9-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9",
+   "posted_at": "2026-12-27T12:49:36Z",
+   "last_activity_at": "2026-12-27T12:49:36Z",
+   "comments": 10,
+   "proposals": 10,
+   "cat_slug": "programming",
+   "cat_name": "برمجة وتطوير",
+   "listed": true
+  },
+  {
+   "id": "612844",
+   "title": "مطلوب مصمم لتنفيذ صفحة تقرير رقمي",
+   "url": "https://khamsat.com/requests/612844-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%B5%D9%85%D9%85-%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D8%B5%D9%81%D8%AD%D8%A9-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%B1%D9%82%D9%85%D9%8A",
+   "posted_at": "2026-12-27T11:50:08Z",
+   "last_activity_at": "2026-12-27T11:50:08Z",
+   "comments": 16,
+   "proposals": 16,
+   "cat_slug": "designing",
+   "cat_name": "تصميم",
+   "listed": true
+  },
+  {
+   "id": "612843",
+   "title": "اختبار مقلق",
+   "url": "https://khamsat.com/requests/612843-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D9%85%D9%82%D9%84%D9%82",
+   "posted_at": "2026-12-27T11:34:21Z",
+   "last_activity_at": "2026-12-27T11:34:21Z",
+   "comments": 4,
+   "proposals": 4,
+   "cat_slug": "programming",
+   "cat_name": "برمجة وتطوير",
+   "listed": true
+  },
+  {
+   "id": "612841",
+   "title": "تنسيق وتنظيم ملف وورد مكون من 65 صفحة يوجد به رسومات وجداول",
+   "url": "https://khamsat.com/requests/612841-%D8%AA%D9%86%D8%B3%D9%8A%D9%82-%D9%88%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D9%85%D9%84%D9%81-%D9%88%D9%88%D8%B1%D8%AF-%D9%85%D9%83%D9%88%D9%86-%D9%85%D9%86-65-%D8%B5%D9%81%D8%AD%D8%A9-%D9%8A%D9%88%D8%AC%D8%AF-%D8%A8%D9%87-%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%AC%D8%AF%D8%A7%D9%88%D9%84",
+   "posted_at": "2026-12-27T11:22:47Z",
+   "last_activity_at": "2026-12-27T11:22:47Z",
+   "comments": 37,
+   "proposals": 37,
+   "cat_slug": "writing",
+   "cat_name": "كتابة وترجمة",
+   "listed": true
+  },
+  {
+   "id": "612840",
+   "title": "مدير حساب تيك توك",
+   "url": "https://khamsat.com/requests/612840-%D9%85%D8%AF%D9%8A%D8%B1-%D8%AD%D8%B3%D8%A7%D8%A8-%D8%AA%D9%8A%D9%83-%D8%AA%D9%88%D9%83",
+   "posted_at": "2026-12-27T10:11:12Z",
+   "last_activity_at": "2026-12-27T10:11:12Z",
+   "comments": 5,
+   "proposals": 5,
+   "cat_slug": "marketing",
+   "cat_name": "تسويق رقمي",
+   "listed": true
+  },
+  {
+   "id": "612839",
+   "title": "محتاج اصمم فيديو دعايه",
+   "url": "https://khamsat.com/requests/612839-%D9%85%D8%AD%D8%AA%D8%A7%D8%AC-%D8%A7%D8%B5%D9%85%D9%85-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%AF%D8%B9%D8%A7%D9%8A%D9%87",
+   "posted_at": "2026-12-27T10:04:50Z",
+   "last_activity_at": "2026-12-27T10:04:50Z",
+   "comments": 20,
+   "proposals": 20,
+   "cat_slug": "video-design",
+   "cat_name": "فيديو وأنيميشن",
+   "listed": true
+  },
+  {
+   "id": "612838",
+   "title": "تصميم سوتشا الميديا",
+   "url": "https://khamsat.com/requests/612838-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B3%D9%88%D8%AA%D8%B4%D8%A7-%D8%A7%D9%84%D9%85%D9%8A%D8%AF%D9%8A%D8%A7",
+   "posted_at": "2026-12-27T09:38:21Z",
+   "last_activity_at": "2026-12-27T09:38:21Z",
+   "comments": 41,
+   "proposals": 41,
+   "cat_slug": "designing",
+   "cat_name": "تصميم",
+   "listed": true
+  },
+  {
+   "id": "612837",
+   "title": "مطلوب شخص يعنل على اكسل وبرنامج الاصيل الذهبي",
+   "url": "https://khamsat.com/requests/612837-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%B4%D8%AE%D8%B5-%D9%8A%D8%B9%D9%86%D9%84-%D8%B9%D9%84%D9%89-%D8%A7%D9%83%D8%B3%D9%84-%D9%88%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%A7%D8%B5%D9%8A%D9%84-%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A",
+   "posted_at": "2026-12-27T09:23:56Z",
+   "last_activity_at": "2026-12-27T09:23:56Z",
+   "comments": 8,
+   "proposals": 8,
+   "cat_slug": "writing",
+   "cat_name": "كتابة وترجمة",
+   "listed": true
+  },
+  {
+   "id": "612836",
+   "title": "مطلوب خبير Google AdMob لإعداد الحساب وربطه بالتطبيق وحل جميع المشاكل",
+   "url": "https://khamsat.com/requests/612836-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D8%AE%D8%A8%D9%8A%D8%B1-google-admob-%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8-%D9%88%D8%B1%D8%A8%D8%B7%D9%87-%D8%A8%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%88%D8%AD%D9%84-%D8%AC%D9%85%D9%8A%D8%B9-%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%83%D9%84",
+   "posted_at": "2026-12-27T08:06:22Z",
+   "last_activity_at": "2026-12-27T08:06:22Z",
+   "comments": 6,
+   "proposals": 6,
+   "cat_slug": "programming",
+   "cat_name": "برمجة وتطوير",
+   "listed": true
+  },
+  {
+   "id": "612834",
+   "title": "تطوير موقع شركة تعريفي",
+   "url": "https://khamsat.com/requests/612834-%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D9%85%D9%88%D9%82%D8%B9-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A",
+   "posted_at": "2026-12-27T06:20:53Z",
+   "last_activity_at": "2026-12-27T06:20:53Z",
+   "comments": 51,
+   "proposals": 51,
+   "cat_slug": "programming",
+   "cat_name": "برمجة وتطوير",
+   "listed": true
+  },
+  {
+   "id": "612833",
+   "title": "طلب داتا محلات سعودية",
+   "url": "https://khamsat.com/requests/612833-%D8%B7%D9%84%D8%A8-%D8%AF%D8%A7%D8%AA%D8%A7-%D9%85%D8%AD%D9%84%D8%A7%D8%AA-%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+   "posted_at": "2026-12-27T06:17:34Z",
+   "last_activity_at": "2026-12-27T06:17:34Z",
+   "comments": 24,
+   "proposals": 24,
+   "cat_slug": "programming",
+   "cat_name": "برمجة وتطوير",
+   "listed": true
+  },
+  {
+   "id": "612831",
+   "title": "إخراج فني وتحرير وتدقيق كتاب عربي 100 صفحة جاهز للطباعة",
+   "url": "https://khamsat.com/requests/612831-%D8%A5%D8%AE%D8%B1%D8%A7%D8%AC-%D9%81%D9%86%D9%8A-%D9%88%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D9%88%D8%AA%D8%AF%D9%82%D9%8A%D9%82-%D9%83%D8%AA%D8%A7%D8%A8-%D8%B9%D8%B1%D8%A8%D9%8A-100-%D8%B5%D9%81%D8%AD%D8%A9-%D8%AC%D8%A7%D9%87%D8%B2-%D9%84%D9%84%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9",
+   "posted_at": "2026-12-27T02:16:32Z",
+   "last_activity_at": "2026-12-27T02:16:32Z",
+   "comments": 9,
+   "proposals": 9,
+   "cat_slug": "designing",
+   "cat_name": "تصميم",
+   "listed": true
+  },
+  {
+   "id": "612830",
+   "title": "محتاج سيرفر امريكي",
+   "url": "https://khamsat.com/requests/612830-%D9%85%D8%AD%D8%AA%D8%A7%D8%AC-%D8%B3%D9%8A%D8%B1%D9%81%D8%B1-%D8%A7%D9%85%D8%B1%D9%8A%D9%83%D9%8A",
+   "posted_at": "2026-12-27T00:51:43Z",
+   "last_activity_at": "2026-12-27T00:51:43Z",
+   "comments": 6,
+   "proposals": 6,
+   "cat_slug": "programming",
+   "cat_name": "برمجة وتطوير",
+   "listed": true
+  },
+  {
+   "id": "612828",
+   "title": "اعلان ع vk الروسي",
+   "url": "https://khamsat.com/requests/612828-%D8%A7%D8%B9%D9%84%D8%A7%D9%86-%D8%B9-vk-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A",
+   "posted_at": "2026-12-26T22:19:42Z",
+   "last_activity_at": "2026-12-26T22:19:42Z",
+   "comments": 1,
+   "proposals": 1,
+   "cat_slug": "marketing",
+   "cat_name": "تسويق رقمي",
+   "listed": true
+  },
+  {
+   "id": "612827",
+   "title": "شخص يتلاقي ارباح ادسنس او يوتيوب في الامارات",
+   "url": "https://khamsat.com/requests/612827-%D8%B4%D8%AE%D8%B5-%D9%8A%D8%AA%D9%84%D8%A7%D9%82%D9%8A-%D8%A7%D8%B1%D8%A8%D8%A7%D8%AD-%D8%A7%D8%AF%D8%B3%D9%86%D8%B3-%D8%A7%D9%88-%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8-%D9%81%D9%8A-%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D8%B1%D8%A7%D8%AA",
+   "posted_at": "2026-12-26T21:59:04Z",
+   "last_activity_at": "2026-12-26T21:59:04Z",
+   "comments": null,
+   "proposals": null,
+   "cat_slug": "marketing",
+   "cat_name": "تسويق رقمي",
+   "listed": true
+  },
   {
    "id": "802676",
    "title": "مختبرين تطبيقات اندرويد",
@@ -10,7 +250,10 @@
    "posted_at": "2026-12-22T11:08:23Z",
    "last_activity_at": "2026-12-22T11:49:56Z",
    "comments": 8,
-   "listed": true
+   "proposals": 8,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802675",
@@ -19,7 +262,10 @@
    "posted_at": "2026-12-22T10:34:53Z",
    "last_activity_at": "2026-12-22T10:51:20Z",
    "comments": null,
-   "listed": true
+   "proposals": null,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802674",
@@ -28,7 +274,10 @@
    "posted_at": "2026-12-22T10:34:22Z",
    "last_activity_at": "2026-12-22T11:44:23Z",
    "comments": 15,
-   "listed": true
+   "proposals": 15,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802662",
@@ -37,7 +286,10 @@
    "posted_at": "2026-12-22T06:32:30Z",
    "last_activity_at": "2026-12-22T11:21:15Z",
    "comments": 25,
-   "listed": true
+   "proposals": 25,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802661",
@@ -46,7 +298,10 @@
    "posted_at": "2026-12-22T05:06:50Z",
    "last_activity_at": "2026-12-22T11:20:31Z",
    "comments": 37,
-   "listed": true
+   "proposals": 37,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802645",
@@ -55,7 +310,10 @@
    "posted_at": "2026-12-21T19:23:07Z",
    "last_activity_at": "2026-12-22T10:59:35Z",
    "comments": 11,
-   "listed": true
+   "proposals": 11,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802630",
@@ -64,7 +322,10 @@
    "posted_at": "2026-12-21T13:13:27Z",
    "last_activity_at": "2026-12-22T11:21:17Z",
    "comments": 24,
-   "listed": true
+   "proposals": 24,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802624",
@@ -73,6 +334,9 @@
    "posted_at": "2026-12-21T11:26:27Z",
    "last_activity_at": "2026-12-21T11:34:45Z",
    "comments": 4,
+   "proposals": 4,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -82,6 +346,9 @@
    "posted_at": "2026-12-21T07:55:35Z",
    "last_activity_at": "2026-12-21T11:33:42Z",
    "comments": 32,
+   "proposals": 32,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -91,7 +358,10 @@
    "posted_at": "2026-12-21T07:54:08Z",
    "last_activity_at": "2026-12-22T10:27:51Z",
    "comments": 63,
-   "listed": true
+   "proposals": 63,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802609",
@@ -100,6 +370,9 @@
    "posted_at": "2026-12-21T07:33:59Z",
    "last_activity_at": "2026-12-21T10:45:28Z",
    "comments": 3,
+   "proposals": 3,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -109,6 +382,9 @@
    "posted_at": "2026-12-21T03:00:05Z",
    "last_activity_at": "2026-12-21T11:27:54Z",
    "comments": 40,
+   "proposals": 40,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -118,6 +394,9 @@
    "posted_at": "2026-12-20T18:40:30Z",
    "last_activity_at": "2026-12-21T10:50:33Z",
    "comments": 9,
+   "proposals": 9,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -127,7 +406,10 @@
    "posted_at": "2026-12-20T17:32:51Z",
    "last_activity_at": "2026-12-22T10:57:21Z",
    "comments": 123,
-   "listed": true
+   "proposals": 123,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802574",
@@ -136,6 +418,9 @@
    "posted_at": "2026-12-20T13:55:17Z",
    "last_activity_at": "2026-12-21T11:12:45Z",
    "comments": 47,
+   "proposals": 47,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -145,7 +430,10 @@
    "posted_at": "2026-12-20T11:03:00Z",
    "last_activity_at": "2026-12-22T11:42:17Z",
    "comments": 108,
-   "listed": true
+   "proposals": 108,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802559",
@@ -154,7 +442,10 @@
    "posted_at": "2026-12-20T09:16:36Z",
    "last_activity_at": "2026-12-22T10:25:52Z",
    "comments": 72,
-   "listed": true
+   "proposals": 72,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802557",
@@ -163,6 +454,9 @@
    "posted_at": "2026-12-20T08:25:00Z",
    "last_activity_at": "2026-12-20T08:25:00Z",
    "comments": null,
+   "proposals": null,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -172,6 +466,9 @@
    "posted_at": "2026-12-20T07:16:43Z",
    "last_activity_at": "2026-12-21T11:57:28Z",
    "comments": 38,
+   "proposals": 38,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -181,6 +478,9 @@
    "posted_at": "2026-12-20T04:19:13Z",
    "last_activity_at": "2026-12-20T09:44:01Z",
    "comments": 14,
+   "proposals": 14,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -190,7 +490,10 @@
    "posted_at": "2026-12-19T22:01:47Z",
    "last_activity_at": "2026-12-22T11:05:12Z",
    "comments": 99,
-   "listed": true
+   "proposals": 99,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802544",
@@ -199,6 +502,9 @@
    "posted_at": "2026-12-19T18:55:51Z",
    "last_activity_at": "2026-12-20T10:12:08Z",
    "comments": 10,
+   "proposals": 10,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -208,6 +514,9 @@
    "posted_at": "2026-12-19T17:43:58Z",
    "last_activity_at": "2026-12-20T09:42:10Z",
    "comments": 14,
+   "proposals": 14,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -217,6 +526,9 @@
    "posted_at": "2026-12-19T14:31:08Z",
    "last_activity_at": "2026-12-21T11:32:56Z",
    "comments": 18,
+   "proposals": 18,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -226,6 +538,9 @@
    "posted_at": "2026-12-19T14:15:35Z",
    "last_activity_at": "2026-12-20T09:44:18Z",
    "comments": 22,
+   "proposals": 22,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -235,6 +550,9 @@
    "posted_at": "2026-12-19T12:28:19Z",
    "last_activity_at": "2026-12-20T08:48:34Z",
    "comments": 46,
+   "proposals": 46,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -244,6 +562,9 @@
    "posted_at": "2026-12-19T10:02:03Z",
    "last_activity_at": "2026-12-20T09:30:33Z",
    "comments": 33,
+   "proposals": 33,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -253,6 +574,9 @@
    "posted_at": "2026-12-19T08:32:12Z",
    "last_activity_at": "2026-12-20T09:06:19Z",
    "comments": 20,
+   "proposals": 20,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -262,6 +586,9 @@
    "posted_at": "2026-12-19T07:02:21Z",
    "last_activity_at": "2026-12-19T09:52:56Z",
    "comments": 15,
+   "proposals": 15,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -271,7 +598,10 @@
    "posted_at": "2026-12-19T01:53:17Z",
    "last_activity_at": "2026-12-22T11:08:52Z",
    "comments": 64,
-   "listed": true
+   "proposals": 64,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802508",
@@ -280,7 +610,10 @@
    "posted_at": "2026-12-18T21:31:11Z",
    "last_activity_at": "2026-12-22T11:34:26Z",
    "comments": 84,
-   "listed": true
+   "proposals": 84,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802496",
@@ -289,6 +622,9 @@
    "posted_at": "2026-12-18T13:52:34Z",
    "last_activity_at": "2026-12-19T10:02:57Z",
    "comments": 47,
+   "proposals": 47,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -298,6 +634,9 @@
    "posted_at": "2026-12-18T10:01:11Z",
    "last_activity_at": "2026-12-18T10:36:09Z",
    "comments": null,
+   "proposals": null,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -307,6 +646,9 @@
    "posted_at": "2026-12-18T06:52:09Z",
    "last_activity_at": "2026-12-18T10:06:37Z",
    "comments": 6,
+   "proposals": 6,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -316,6 +658,9 @@
    "posted_at": "2026-12-18T05:50:15Z",
    "last_activity_at": "2026-12-18T10:12:17Z",
    "comments": 6,
+   "proposals": 6,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -325,6 +670,9 @@
    "posted_at": "2026-12-18T05:45:52Z",
    "last_activity_at": "2026-12-20T09:45:36Z",
    "comments": 13,
+   "proposals": 13,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -334,6 +682,9 @@
    "posted_at": "2026-12-18T05:45:42Z",
    "last_activity_at": "2026-12-21T10:42:46Z",
    "comments": 51,
+   "proposals": 51,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -343,6 +694,9 @@
    "posted_at": "2026-12-18T05:40:34Z",
    "last_activity_at": "2026-12-20T09:06:05Z",
    "comments": 55,
+   "proposals": 55,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -352,6 +706,9 @@
    "posted_at": "2026-12-17T19:43:41Z",
    "last_activity_at": "2026-12-19T09:48:28Z",
    "comments": 4,
+   "proposals": 4,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -361,6 +718,9 @@
    "posted_at": "2026-12-17T18:52:41Z",
    "last_activity_at": "2026-12-18T08:48:29Z",
    "comments": 8,
+   "proposals": 8,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -370,6 +730,9 @@
    "posted_at": "2026-12-17T16:26:58Z",
    "last_activity_at": "2026-12-18T10:02:41Z",
    "comments": 7,
+   "proposals": 7,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -379,6 +742,9 @@
    "posted_at": "2026-12-17T15:26:09Z",
    "last_activity_at": "2026-12-18T08:51:12Z",
    "comments": 18,
+   "proposals": 18,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -388,6 +754,9 @@
    "posted_at": "2026-12-17T14:02:44Z",
    "last_activity_at": "2026-12-19T09:49:20Z",
    "comments": 22,
+   "proposals": 22,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -397,6 +766,9 @@
    "posted_at": "2026-12-17T13:09:40Z",
    "last_activity_at": "2026-12-18T10:34:27Z",
    "comments": 29,
+   "proposals": 29,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -406,6 +778,9 @@
    "posted_at": "2026-12-17T12:11:30Z",
    "last_activity_at": "2026-12-18T10:07:22Z",
    "comments": 54,
+   "proposals": 54,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -415,6 +790,9 @@
    "posted_at": "2026-12-17T11:02:57Z",
    "last_activity_at": "2026-12-18T08:45:02Z",
    "comments": 35,
+   "proposals": 35,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -424,6 +802,9 @@
    "posted_at": "2026-12-17T09:45:58Z",
    "last_activity_at": "2026-12-20T07:58:18Z",
    "comments": 44,
+   "proposals": 44,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -433,6 +814,9 @@
    "posted_at": "2026-12-17T09:36:14Z",
    "last_activity_at": "2026-12-17T10:38:30Z",
    "comments": 7,
+   "proposals": 7,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -442,6 +826,9 @@
    "posted_at": "2026-12-17T06:47:50Z",
    "last_activity_at": "2026-12-17T11:00:06Z",
    "comments": 55,
+   "proposals": 55,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -451,6 +838,9 @@
    "posted_at": "2026-12-17T04:15:19Z",
    "last_activity_at": "2026-12-18T09:38:46Z",
    "comments": 50,
+   "proposals": 50,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -460,7 +850,10 @@
    "posted_at": "2026-12-16T23:49:03Z",
    "last_activity_at": "2026-12-22T11:25:01Z",
    "comments": 37,
-   "listed": true
+   "proposals": 37,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802416",
@@ -469,6 +862,9 @@
    "posted_at": "2026-12-16T20:04:15Z",
    "last_activity_at": "2026-12-18T08:44:17Z",
    "comments": 56,
+   "proposals": 56,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -478,6 +874,9 @@
    "posted_at": "2026-12-16T15:31:36Z",
    "last_activity_at": "2026-12-18T08:11:46Z",
    "comments": 9,
+   "proposals": 9,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -487,6 +886,9 @@
    "posted_at": "2026-12-16T11:54:05Z",
    "last_activity_at": "2026-12-18T08:44:22Z",
    "comments": 36,
+   "proposals": 36,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -496,6 +898,9 @@
    "posted_at": "2026-12-16T11:07:39Z",
    "last_activity_at": "2026-12-17T10:24:51Z",
    "comments": 38,
+   "proposals": 38,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -505,6 +910,9 @@
    "posted_at": "2026-12-16T10:26:27Z",
    "last_activity_at": "2026-12-16T10:45:09Z",
    "comments": 4,
+   "proposals": 4,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -514,6 +922,9 @@
    "posted_at": "2026-12-16T09:28:02Z",
    "last_activity_at": "2026-12-20T09:26:49Z",
    "comments": 89,
+   "proposals": 89,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -523,6 +934,9 @@
    "posted_at": "2026-12-16T07:12:34Z",
    "last_activity_at": "2026-12-16T10:01:38Z",
    "comments": 4,
+   "proposals": 4,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -532,6 +946,9 @@
    "posted_at": "2026-12-16T02:01:42Z",
    "last_activity_at": "2026-12-17T09:37:22Z",
    "comments": 19,
+   "proposals": 19,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -541,6 +958,9 @@
    "posted_at": "2026-12-15T23:09:48Z",
    "last_activity_at": "2026-12-19T09:37:24Z",
    "comments": 22,
+   "proposals": 22,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -550,6 +970,9 @@
    "posted_at": "2026-12-15T21:15:45Z",
    "last_activity_at": "2026-12-21T11:31:32Z",
    "comments": 68,
+   "proposals": 68,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -559,6 +982,9 @@
    "posted_at": "2026-12-15T19:25:49Z",
    "last_activity_at": "2026-12-19T09:50:41Z",
    "comments": 40,
+   "proposals": 40,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -568,6 +994,9 @@
    "posted_at": "2026-12-15T19:24:56Z",
    "last_activity_at": "2026-12-20T09:10:48Z",
    "comments": 65,
+   "proposals": 65,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -577,6 +1006,9 @@
    "posted_at": "2026-12-15T16:42:03Z",
    "last_activity_at": "2026-12-21T10:46:16Z",
    "comments": 90,
+   "proposals": 90,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -586,6 +1018,9 @@
    "posted_at": "2026-12-15T16:04:26Z",
    "last_activity_at": "2026-12-16T10:59:37Z",
    "comments": 66,
+   "proposals": 66,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -595,6 +1030,9 @@
    "posted_at": "2026-12-15T14:32:43Z",
    "last_activity_at": "2026-12-21T12:00:40Z",
    "comments": 51,
+   "proposals": 51,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -604,6 +1042,9 @@
    "posted_at": "2026-12-15T12:40:45Z",
    "last_activity_at": "2026-12-17T08:57:42Z",
    "comments": 19,
+   "proposals": 19,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -613,7 +1054,10 @@
    "posted_at": "2026-12-14T22:30:09Z",
    "last_activity_at": "2026-12-22T10:39:26Z",
    "comments": 54,
-   "listed": true
+   "proposals": 54,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802329",
@@ -622,6 +1066,9 @@
    "posted_at": "2026-12-14T21:22:44Z",
    "last_activity_at": "2026-12-19T09:29:04Z",
    "comments": 149,
+   "proposals": 149,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -631,6 +1078,9 @@
    "posted_at": "2026-12-14T19:17:44Z",
    "last_activity_at": "2026-12-18T09:52:08Z",
    "comments": 62,
+   "proposals": 62,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -640,7 +1090,10 @@
    "posted_at": "2026-12-14T14:12:43Z",
    "last_activity_at": "2026-12-22T11:00:28Z",
    "comments": 64,
-   "listed": true
+   "proposals": 64,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802313",
@@ -649,6 +1102,9 @@
    "posted_at": "2026-12-14T13:54:37Z",
    "last_activity_at": "2026-12-17T09:07:35Z",
    "comments": 80,
+   "proposals": 80,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -658,6 +1114,9 @@
    "posted_at": "2026-12-14T09:27:16Z",
    "last_activity_at": "2026-12-20T08:02:41Z",
    "comments": 45,
+   "proposals": 45,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -667,6 +1126,9 @@
    "posted_at": "2026-12-14T08:02:02Z",
    "last_activity_at": "2026-12-16T10:07:03Z",
    "comments": 69,
+   "proposals": 69,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -676,6 +1138,9 @@
    "posted_at": "2026-12-14T04:28:41Z",
    "last_activity_at": "2026-12-16T10:16:20Z",
    "comments": 95,
+   "proposals": 95,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -685,6 +1150,9 @@
    "posted_at": "2026-12-14T02:30:06Z",
    "last_activity_at": "2026-12-20T09:02:30Z",
    "comments": 102,
+   "proposals": 102,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -694,6 +1162,9 @@
    "posted_at": "2026-12-13T21:00:42Z",
    "last_activity_at": "2026-12-18T09:55:54Z",
    "comments": 109,
+   "proposals": 109,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -703,6 +1174,9 @@
    "posted_at": "2026-12-13T20:05:28Z",
    "last_activity_at": "2026-12-16T10:28:06Z",
    "comments": 69,
+   "proposals": 69,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -712,6 +1186,9 @@
    "posted_at": "2026-12-13T18:21:54Z",
    "last_activity_at": "2026-12-21T11:30:01Z",
    "comments": 104,
+   "proposals": 104,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -721,6 +1198,9 @@
    "posted_at": "2026-12-13T16:20:00Z",
    "last_activity_at": "2026-12-17T10:44:14Z",
    "comments": 69,
+   "proposals": 69,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -730,6 +1210,9 @@
    "posted_at": "2026-12-13T15:07:24Z",
    "last_activity_at": "2026-12-21T11:47:15Z",
    "comments": 129,
+   "proposals": 129,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -739,7 +1222,10 @@
    "posted_at": "2026-12-13T13:07:33Z",
    "last_activity_at": "2026-12-22T11:23:29Z",
    "comments": 13,
-   "listed": true
+   "proposals": 13,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802255",
@@ -748,6 +1234,9 @@
    "posted_at": "2026-12-13T12:24:17Z",
    "last_activity_at": "2026-12-17T11:03:10Z",
    "comments": 26,
+   "proposals": 26,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -757,6 +1246,9 @@
    "posted_at": "2026-12-13T07:42:28Z",
    "last_activity_at": "2026-12-16T10:28:55Z",
    "comments": 120,
+   "proposals": 120,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -766,7 +1258,10 @@
    "posted_at": "2026-12-13T03:51:01Z",
    "last_activity_at": "2026-12-22T11:31:25Z",
    "comments": 79,
-   "listed": true
+   "proposals": 79,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802230",
@@ -775,6 +1270,9 @@
    "posted_at": "2026-12-13T03:03:12Z",
    "last_activity_at": "2026-12-19T09:51:37Z",
    "comments": 47,
+   "proposals": 47,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -784,7 +1282,10 @@
    "posted_at": "2026-12-12T17:01:03Z",
    "last_activity_at": "2026-12-22T11:43:07Z",
    "comments": 49,
-   "listed": true
+   "proposals": 49,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802201",
@@ -793,6 +1294,9 @@
    "posted_at": "2026-12-12T14:16:20Z",
    "last_activity_at": "2026-12-20T08:53:13Z",
    "comments": 29,
+   "proposals": 29,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -802,6 +1306,9 @@
    "posted_at": "2026-12-12T09:42:51Z",
    "last_activity_at": "2026-12-19T09:27:35Z",
    "comments": 6,
+   "proposals": 6,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -811,6 +1318,9 @@
    "posted_at": "2026-12-11T22:05:03Z",
    "last_activity_at": "2026-12-19T09:26:40Z",
    "comments": 10,
+   "proposals": 10,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -820,7 +1330,10 @@
    "posted_at": "2026-12-11T18:19:24Z",
    "last_activity_at": "2026-12-22T10:25:04Z",
    "comments": 56,
-   "listed": true
+   "proposals": 56,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802152",
@@ -829,6 +1342,9 @@
    "posted_at": "2026-12-11T18:16:17Z",
    "last_activity_at": "2026-12-16T09:59:12Z",
    "comments": 99,
+   "proposals": 99,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -838,6 +1354,9 @@
    "posted_at": "2026-12-11T17:41:17Z",
    "last_activity_at": "2026-12-20T09:35:50Z",
    "comments": 98,
+   "proposals": 98,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -847,6 +1366,9 @@
    "posted_at": "2026-12-11T15:26:56Z",
    "last_activity_at": "2026-12-19T10:07:46Z",
    "comments": 110,
+   "proposals": 110,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -856,6 +1378,9 @@
    "posted_at": "2026-12-11T15:05:37Z",
    "last_activity_at": "2026-12-16T09:34:00Z",
    "comments": 59,
+   "proposals": 59,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -865,6 +1390,9 @@
    "posted_at": "2026-12-11T07:49:54Z",
    "last_activity_at": "2026-12-16T09:26:02Z",
    "comments": 3,
+   "proposals": 3,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -874,6 +1402,9 @@
    "posted_at": "2026-12-10T23:46:10+00:00",
    "last_activity_at": "2026-12-11T00:33:15+00:00",
    "comments": 3,
+   "proposals": 3,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -883,6 +1414,9 @@
    "posted_at": "2026-12-10T23:40:13+00:00",
    "last_activity_at": "2026-12-10T23:58:17+00:00",
    "comments": 4,
+   "proposals": 4,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -892,6 +1426,9 @@
    "posted_at": "2026-12-10T21:19:58+00:00",
    "last_activity_at": "2026-12-11T00:56:04+00:00",
    "comments": 29,
+   "proposals": 29,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -901,6 +1438,9 @@
    "posted_at": "2026-12-10T19:23:44Z",
    "last_activity_at": "2026-12-16T10:43:55Z",
    "comments": 94,
+   "proposals": 94,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -910,6 +1450,9 @@
    "posted_at": "2026-12-10T18:20:28+00:00",
    "last_activity_at": "2026-12-11T02:07:05+00:00",
    "comments": 36,
+   "proposals": 36,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -919,6 +1462,9 @@
    "posted_at": "2026-12-10T17:41:00+00:00",
    "last_activity_at": "2026-12-11T01:51:06+00:00",
    "comments": 26,
+   "proposals": 26,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -928,6 +1474,9 @@
    "posted_at": "2026-12-10T17:30:00Z",
    "last_activity_at": "2026-12-21T11:06:49Z",
    "comments": 24,
+   "proposals": 24,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -937,6 +1486,9 @@
    "posted_at": "2026-12-10T17:29:46+00:00",
    "last_activity_at": "2026-12-11T00:51:43+00:00",
    "comments": 17,
+   "proposals": 17,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -946,6 +1498,9 @@
    "posted_at": "2026-12-10T11:19:37+00:00",
    "last_activity_at": "2026-12-11T01:56:47+00:00",
    "comments": 48,
+   "proposals": 48,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -955,6 +1510,9 @@
    "posted_at": "2026-12-10T10:38:13+00:00",
    "last_activity_at": "2026-12-11T00:12:55+00:00",
    "comments": 52,
+   "proposals": 52,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -964,6 +1522,9 @@
    "posted_at": "2026-12-10T10:28:34Z",
    "last_activity_at": "2026-12-18T09:00:14Z",
    "comments": 58,
+   "proposals": 58,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -973,7 +1534,10 @@
    "posted_at": "2026-12-10T07:36:17Z",
    "last_activity_at": "2026-12-22T10:35:38Z",
    "comments": 32,
-   "listed": true
+   "proposals": 32,
+   "cat_slug": null,
+   "cat_name": null,
+   "listed": false
   },
   {
    "id": "802065",
@@ -982,6 +1546,9 @@
    "posted_at": "2026-12-10T02:20:15Z",
    "last_activity_at": "2026-12-17T11:00:37Z",
    "comments": 91,
+   "proposals": 91,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -991,6 +1558,9 @@
    "posted_at": "2026-12-09T21:01:45Z",
    "last_activity_at": "2026-12-18T08:38:09Z",
    "comments": 45,
+   "proposals": 45,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1000,6 +1570,9 @@
    "posted_at": "2026-12-09T20:25:05+00:00",
    "last_activity_at": "2026-12-11T01:19:36+00:00",
    "comments": 65,
+   "proposals": 65,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1009,6 +1582,9 @@
    "posted_at": "2026-12-09T17:26:48Z",
    "last_activity_at": "2026-12-20T07:54:12Z",
    "comments": 43,
+   "proposals": 43,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1018,6 +1594,9 @@
    "posted_at": "2026-12-09T13:23:53+00:00",
    "last_activity_at": "2026-12-11T00:59:38+00:00",
    "comments": 8,
+   "proposals": 8,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1027,6 +1606,9 @@
    "posted_at": "2026-12-09T12:47:40Z",
    "last_activity_at": "2026-12-17T10:28:55Z",
    "comments": 68,
+   "proposals": 68,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1036,6 +1618,9 @@
    "posted_at": "2026-12-08T22:20:27+00:00",
    "last_activity_at": "2026-12-11T00:52:12+00:00",
    "comments": 94,
+   "proposals": 94,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1045,6 +1630,9 @@
    "posted_at": "2026-12-08T16:19:03Z",
    "last_activity_at": "2026-12-21T11:50:44Z",
    "comments": 99,
+   "proposals": 99,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1054,6 +1642,9 @@
    "posted_at": "2026-12-08T11:16:10+00:00",
    "last_activity_at": "2026-12-11T01:38:13+00:00",
    "comments": 110,
+   "proposals": 110,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1063,6 +1654,9 @@
    "posted_at": "2026-12-08T10:53:18Z",
    "last_activity_at": "2026-12-21T11:49:25Z",
    "comments": 44,
+   "proposals": 44,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1072,6 +1666,9 @@
    "posted_at": "2026-12-08T10:00:15Z",
    "last_activity_at": "2026-12-19T10:02:51Z",
    "comments": 30,
+   "proposals": 30,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1081,6 +1678,9 @@
    "posted_at": "2026-12-08T06:45:33Z",
    "last_activity_at": "2026-12-20T09:54:54Z",
    "comments": 111,
+   "proposals": 111,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1090,6 +1690,9 @@
    "posted_at": "2026-12-07T20:18:41Z",
    "last_activity_at": "2026-12-21T10:52:51Z",
    "comments": 58,
+   "proposals": 58,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1099,6 +1702,9 @@
    "posted_at": "2026-12-07T16:13:13Z",
    "last_activity_at": "2026-12-19T09:33:05Z",
    "comments": 16,
+   "proposals": 16,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1108,6 +1714,9 @@
    "posted_at": "2026-12-07T15:23:24Z",
    "last_activity_at": "2026-12-21T10:48:55Z",
    "comments": 44,
+   "proposals": 44,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1117,6 +1726,9 @@
    "posted_at": "2026-12-07T12:26:33Z",
    "last_activity_at": "2026-12-16T09:56:02Z",
    "comments": 43,
+   "proposals": 43,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1126,6 +1738,9 @@
    "posted_at": "2026-12-06T21:48:48+00:00",
    "last_activity_at": "2026-12-11T00:31:22+00:00",
    "comments": 128,
+   "proposals": 128,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1135,6 +1750,9 @@
    "posted_at": "2026-12-06T20:02:40+00:00",
    "last_activity_at": "2026-12-11T01:32:10+00:00",
    "comments": 57,
+   "proposals": 57,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1144,6 +1762,9 @@
    "posted_at": "2026-12-06T17:56:40Z",
    "last_activity_at": "2026-12-19T09:48:57Z",
    "comments": 121,
+   "proposals": 121,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1153,6 +1774,9 @@
    "posted_at": "2026-12-06T13:35:48Z",
    "last_activity_at": "2026-12-19T09:30:40Z",
    "comments": 103,
+   "proposals": 103,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1162,6 +1786,9 @@
    "posted_at": "2026-12-06T07:42:40Z",
    "last_activity_at": "2026-12-18T09:55:14Z",
    "comments": 63,
+   "proposals": 63,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1171,6 +1798,9 @@
    "posted_at": "2026-12-05T20:28:58+00:00",
    "last_activity_at": "2026-12-11T01:00:37+00:00",
    "comments": 129,
+   "proposals": 129,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1180,6 +1810,9 @@
    "posted_at": "2026-12-05T17:22:24Z",
    "last_activity_at": "2026-12-16T10:20:46Z",
    "comments": 93,
+   "proposals": 93,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1189,6 +1822,9 @@
    "posted_at": "2026-12-05T10:39:44+00:00",
    "last_activity_at": "2026-12-11T01:23:05+00:00",
    "comments": 35,
+   "proposals": 35,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1198,6 +1834,9 @@
    "posted_at": "2026-12-04T19:20:48Z",
    "last_activity_at": "2026-12-17T09:16:58Z",
    "comments": 59,
+   "proposals": 59,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1207,6 +1846,9 @@
    "posted_at": "2026-12-02T17:09:21+00:00",
    "last_activity_at": "2026-12-11T00:51:57+00:00",
    "comments": 153,
+   "proposals": 153,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   },
   {
@@ -1216,6 +1858,9 @@
    "posted_at": "2026-12-02T12:08:42Z",
    "last_activity_at": "2026-12-16T10:04:30Z",
    "comments": 81,
+   "proposals": 81,
+   "cat_slug": null,
+   "cat_name": null,
    "listed": false
   }
  ]
