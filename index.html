@@ -9,6 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=12">
+<!-- pwa:start -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0e1620">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="خمسات">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<!-- pwa:end -->
 </head>
 <body>
 
@@ -287,5 +298,25 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="app.js?v=12"></script>
+<!-- pwa-body:start -->
+<style>#pwa-install{position:fixed;inset-inline:auto;bottom:18px;left:50%;transform:translate(-50%,140%) ;z-index:2147483000;
+display:flex;align-items:center;gap:10px;background:#101826;color:#fff;border:1px solid rgba(255,255,255,.14);
+border-radius:999px;padding:10px 16px;font:600 14px/1.2 system-ui,"Segoe UI",Tahoma,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45);
+transition:transform .35s ease;direction:rtl}#pwa-install.show{transform:translate(-50%,0)}
+#pwa-install button{background:#0e1620;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+#pwa-install .x{background:transparent;color:#93a3b8;padding:4px 6px;font-size:16px}</style>
+<div id="pwa-install" role="dialog" aria-label="تثبيت التطبيق"><span>ثبّت خمسات على جهازك</span>
+<button type="button" id="pwa-install-go">تثبيت</button><button type="button" class="x" id="pwa-install-x" aria-label="إغلاق">×</button></div>
+<script>
+(function(){
+  var bar=document.getElementById('pwa-install'),go=document.getElementById('pwa-install-go'),x=document.getElementById('pwa-install-x'),ev=null;
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(bar)bar.classList.add('show');});
+  if(go)go.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;if(bar)bar.classList.remove('show');});});
+  if(x)x.addEventListener('click',function(){if(bar)bar.classList.remove('show');});
+  window.addEventListener('appinstalled',function(){if(bar)bar.classList.remove('show');ev=null;});
+})();
+</script>
+<!-- pwa-body:end -->
 </body>
 </html>
